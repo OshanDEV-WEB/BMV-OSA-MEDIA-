@@ -284,7 +284,6 @@
       }
 
       if (isFirebaseReady && db) {
-        // Real-time listener: updates automatically when scanned at the gate
         db.collection(COLLECTION_NAME).doc(passId).onSnapshot((doc) => {
           const data = doc.exists ? doc.data() : null;
           applyPassUI(data);
@@ -297,15 +296,17 @@
         applyPassUI(passData);
       }
 
+      const baseUrl = window.location.href.split("?")[0];
+      const canonicalPassUrl = `${baseUrl}?id=${encodeURIComponent(passId)}`;
       const qrContainer = document.getElementById("qrcode");
       qrContainer.innerHTML = "";
       new QRCode(qrContainer, {
-        text: window.location.href,
+        text: canonicalPassUrl,
         width: 190,
         height: 190,
         colorDark: "#000000",
         colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
+        correctLevel: QRCode.CorrectLevel.M
       });
     }
 

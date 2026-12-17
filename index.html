@@ -445,7 +445,7 @@
     // CONFIGURATION (ඔබගේ Password, Firebase Config සහ Second Number මෙහි දමන්න)
     // =========================================================================
     const ADMIN_PASSWORD = "BMV2026";
-    const DEFAULT_SECOND_CONTACT = "0761967619";
+    const DEFAULT_SECOND_CONTACT = "07XXXXXXXX";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
@@ -655,48 +655,108 @@
       return `Dear ${pass.name}, Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: ${pass.id}. ${qrLink} ${contactLine}`;
     }
 
-    async function sendBulkSmsToAll() {
+    let sendingSms = false;
+    const sendingSingleMap = {};
+
+    async function dispatchSmsForPass(p, cfg) {
+      const endpoint = cfg.proxyUrl || "https://app.text.lk/api/v3/sms/send";
+      const msg = buildSmsMessage(p, cfg);
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          recipient: p.phone,
+          sender_id: cfg.senderId,
+          type: "plain",
+          message: msg
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      p.smsSent = true;
+      await persistPass(p);
+      return true;
+    }
+
+    async function sendSingleSms(passId, btnEl) {
+      if (sendingSingleMap[passId]) return;
+
       const cfg = getCfg();
       if (!cfg.token) {
         document.getElementById("bulk-status").innerText = "⚠ Text.lk API Token එක ඇතුළත් කර Save කරන්න.";
         return;
       }
 
-      const list = Object.values(passesMap);
-      if (!list.length) return;
-
-      const endpoint = cfg.proxyUrl || "https://app.text.lk/api/v3/sms/send";
-      let sentCount = 0;
-
-      for (const p of list) {
-        if (!p.phone) continue;
-        const msg = buildSmsMessage(p, cfg);
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${cfg.token}`,
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              recipient: p.phone,
-              sender_id: cfg.senderId,
-              type: "plain",
-              message: msg
-            })
-          });
-          if (res.ok) {
-            p.smsSent = true;
-            await persistPass(p);
-            sentCount++;
-          }
-        } catch (_) {}
-        document.getElementById("bulk-status").innerText = `Sending… ${sentCount} / ${list.length}`;
+      const p = passesMap[passId];
+      if (!p || !p.phone) {
+        document.getElementById("bulk-status").innerText = `⚠ ${esc(passId)} සඳහා phone number නැත.`;
+        return;
       }
 
-      document.getElementById("bulk-status").innerText = `✓ SMS sent to ${sentCount} / ${list.length} guests`;
-      renderTable();
+      sendingSingleMap[passId] = true;
+      const prevLabel = btnEl ? btnEl.innerText : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerText = "Sending…";
+      }
+
+      try {
+        await dispatchSmsForPass(p, cfg);
+        document.getElementById("bulk-status").innerText = `✓ SMS sent to ${p.name} (${p.id})`;
+        renderTable();
+      } catch (err) {
+        document.getElementById("bulk-status").innerText = `⚠ Failed to send to ${p.name} (${p.id})`;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerText = prevLabel || "Send SMS";
+        }
+      } finally {
+        sendingSingleMap[passId] = false;
+      }
+    }
+
+    async function sendBulkSmsToAll() {
+      if (sendingSms) return;
+
+      const cfg = getCfg();
+      if (!cfg.token) {
+        document.getElementById("bulk-status").innerText = "⚠ Text.lk API Token එක ඇතුළත් කර Save කරන්න.";
+        return;
+      }
+
+      const list = Object.values(passesMap).filter(p => p.phone && !p.smsSent);
+      if (!list.length) {
+        document.getElementById("bulk-status").innerText = "✓ Pending SMS යැවීමට කවුරුත් ඉතිරි නැත.";
+        return;
+      }
+
+      sendingSms = true;
+      let sentCount = 0;
+
+      try {
+        for (const p of list) {
+          if (sendingSingleMap[p.id]) continue;
+          sendingSingleMap[p.id] = true;
+          try {
+            await dispatchSmsForPass(p, cfg);
+            sentCount++;
+          } catch (_) {}
+          finally {
+            sendingSingleMap[p.id] = false;
+          }
+          document.getElementById("bulk-status").innerText = `Sending… ${sentCount} / ${list.length}`;
+        }
+
+        document.getElementById("bulk-status").innerText = `✓ SMS sent to ${sentCount} / ${list.length} guests`;
+        renderTable();
+      } finally {
+        sendingSms = false;
+      }
     }
 
     function renderTable() {
@@ -726,6 +786,7 @@
           <div class="pills">
             <span class="pill ${p.smsSent ? "green" : "gray"}">SMS ${p.smsSent ? "sent" : "pending"}</span>
             <span class="pill ${p.used ? "orange" : "green"}">${p.used ? "Scanned" : "Ready"}</span>
+            <button type="button" onclick="sendSingleSms('${esc(p.id)}', this)" style="margin-top:4px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb, var(--blue) 14%, transparent);color:var(--blue);font-size:12px;font-weight:600;">${p.smsSent ? "Resend SMS" : "Send SMS"}</button>
           </div>
         </div>
       `;

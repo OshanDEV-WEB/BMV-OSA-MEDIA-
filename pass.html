@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>ගුරු සම්භාවනා 2026 — Official Pass</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --glow-a: rgba(10, 132, 255, .22);
+      --glow-b: rgba(94, 92, 230, .16);
+      --card: #ffffff;
+      --label: #000000;
+      --label-2: rgba(60, 60, 67, .62);
+      --label-3: rgba(60, 60, 67, .38);
+      --sep: rgba(60, 60, 67, .16);
+      --fill: rgba(120, 120, 128, .12);
+      --blue: #007aff;
+      --green-bg: rgba(52, 199, 89, .16);
+      --green-ink: #1f8a3b;
+      --orange-bg: rgba(255, 159, 10, .2);
+      --orange-ink: #b86e00;
+      --qr-fg: #000000;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --glow-a: rgba(10, 132, 255, .32);
+        --glow-b: rgba(94, 92, 230, .24);
+        --card: #1c1c1e;
+        --label: #ffffff;
+        --label-2: rgba(235, 235, 245, .62);
+        --label-3: rgba(235, 235, 245, .32);
+        --sep: rgba(255, 255, 255, .16);
+        --fill: rgba(120, 120, 128, .28);
+        --blue: #0a84ff;
+        --green-bg: rgba(48, 209, 88, .2);
+        --green-ink: #32d74b;
+        --orange-bg: rgba(255, 159, 10, .24);
+        --orange-ink: #ffb340;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Noto Sans Sinhala", "Iskoola Pota", system-ui, sans-serif;
+      font-size: 16px; line-height: 1.4; letter-spacing: -0.01em;
+      color: var(--label);
+      background:
+        radial-gradient(70% 45% at 20% 0%, var(--glow-a), transparent 70%),
+        radial-gradient(60% 45% at 100% 15%, var(--glow-b), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* ---------- Wallet pass ---------- */
+    .ticket {
+      width: 100%; max-width: 400px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.06)) drop-shadow(0 18px 36px rgba(0,0,0,.16));
+    }
+    .part { background: var(--card); }
+    .top {
+      border-radius: 32px 32px 0 0; overflow: hidden;
+      -webkit-mask:
+        radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+    }
+    .bottom {
+      border-radius: 0 0 32px 32px;
+      -webkit-mask:
+        radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+    }
+
+    .hero {
+      position: relative; padding: 26px 24px 24px; text-align: center; color: #fff;
+      background:
+        radial-gradient(90% 80% at 85% 0%, rgba(255,255,255,.28), transparent 60%),
+        linear-gradient(160deg, #5ac8fa 0%, #007aff 50%, #5e5ce6 100%);
+    }
+    .logo-wrap {
+      width: 84px; height: 84px; margin: 0 auto 14px;
+      border-radius: 22px; background: rgba(255,255,255,.95);
+      display: grid; place-items: center; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,.22), inset 0 1px 0 #fff;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .logo-fallback { font-weight: 800; font-size: 22px; color: #007aff; letter-spacing: -0.02em; }
+    .date-chip {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.22);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      font-size: 13px; font-weight: 600;
+    }
+    .hero h1 { margin: 12px 0 2px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.035em; }
+    .hero p { margin: 0; font-size: 14px; font-weight: 500; opacity: .88; }
+
+    .details { padding: 8px 24px 26px; }
+    .detail {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 54px;
+    }
+    .detail + .detail { border-top: 1px solid var(--sep); }
+    .detail .k { font-size: 15px; color: var(--label-2); }
+    .detail .v { font-size: 17px; font-weight: 600; text-align: right; word-break: break-word; }
+    #g-id { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 700; }
+    .pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pill.active { background: var(--green-bg); color: var(--green-ink); }
+    .pill.used { background: var(--orange-bg); color: var(--orange-ink); }
+
+    /* perforation line */
+    .perf { height: 0; margin: 0 26px; border-top: 2px dashed var(--sep); }
+
+    .qr-section { padding: 26px 24px 22px; text-align: center; }
+    .qr-frame {
+      display: inline-block; padding: 14px; border-radius: 24px; background: #fff;
+      box-shadow: 0 0 0 1px rgba(60,60,67,.1), 0 8px 24px rgba(0,0,0,.08);
+    }
+    #qrcode img, #qrcode canvas { display: block; border-radius: 6px; }
+    .qr-note { margin: 16px 8px 0; font-size: 14px; color: var(--label-2); }
+
+    .contact { padding: 0 24px 26px; }
+    .contact-title { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--label-2); }
+    .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .call {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .call:active { transform: scale(.96); opacity: .85; }
+    .call svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .call.primary { background: var(--blue); color: #fff; }
+    .call.secondary { background: var(--fill); color: var(--label); }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 2px; }
+
+    /* ---------- Presented by ---------- */
+    .presented {
+      margin-top: 26px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .presented .small { font-size: 13px; color: var(--label-2); }
+    .presented .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .presented .mini-logo {
+      width: 34px; height: 34px; border-radius: 10px; background: #fff; object-fit: contain; padding: 3px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .presented .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+    .ticket { animation: rise .6s cubic-bezier(.2, .9, .25, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <main class="ticket">
+    <!-- Top: logo, event, guest info -->
+    <section class="part top">
+      <div class="hero">
+        <div class="logo-wrap">
+          <!-- ඔබේ BMV Logo image URL/path එක මෙතැනට දමන්න (උදා: bmv-logo.png) -->
+          <img id="event-logo" src="bmv-logo.png" alt="BMV Logo"
+            onerror="this.classList.add('hidden'); document.getElementById('fallback-badge').classList.remove('hidden');" />
+          <div id="fallback-badge" class="logo-fallback hidden">BMV</div>
+        </div>
+        <span class="date-chip">2026 දෙසැම්බර් 26 · බ/ බිබිලේගම මහා විද්‍යාලය</span>
+        <h1>ගුරු සම්භාවනා</h1>
+        <p>Official Entry & Vehicle Pass</p>
+      </div>
+
+      <div class="details">
+        <div class="detail">
+          <span class="k">ආරාධිතයා</span>
+          <span id="g-name" class="v">Loading…</span>
+        </div>
+        <div class="detail">
+          <span class="k">Pass ID</span>
+          <span id="g-id" class="v">—</span>
+        </div>
+        <div class="detail">
+          <span class="k">Status</span>
+          <span id="g-status" class="pill active">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom: QR + contact -->
+    <section class="part bottom">
+      <div class="perf"></div>
+      <div class="qr-section">
+        <div class="qr-frame"><div id="qrcode"></div></div>
+        <p class="qr-note">ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR Code එක පෙන්වන්න</p>
+      </div>
+
+      <div class="contact">
+        <p class="contact-title">Contact</p>
+        <div class="contact-row">
+          <a href="tel:0761967619" class="call primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            0761967619
+          </a>
+          <!-- දෙවන දුරකථන අංකය මෙතැන වෙනස් කරන්න -->
+          <a id="second-contact-link" href="tel:07XXXXXXXX" class="call secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <span id="second-contact-text">07XXXXXXXX</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Presented by -->
+  <footer class="presented">
+    <span class="small">Proudly presented by</span>
+    <div class="brand">
+      <img src="bmv-logo.png" alt="" class="mini-logo" onerror="this.style.display='none'" />
+      <span class="brand-name">BMV OSA</span>
+    </div>
+    <span class="small">OSA Media</span>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+     apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
+    authDomain: "guru-sambhavana-2026.firebaseapp.com",
+    projectId: "guru-sambhavana-2026",
+    storageBucket: "guru-sambhavana-2026.firebasestorage.app",
+    messagingSenderId: "780704208236",
+    messagingSenderId: "BMV OSA",
+    appId: "1:780704208236:web:b1978043240314e44b4f49"
+    };
+
+    const SECOND_CONTACT = "07XXXXXXXX"; // දෙවන අංකය මෙහි දමන්න
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+
+    document.getElementById("second-contact-text").innerText = SECOND_CONTACT;
+    document.getElementById("second-contact-link").href = "tel:" + SECOND_CONTACT;
+
+    const isFirebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseReady) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    async function initGuestPass() {
+      const params = new URLSearchParams(window.location.search);
+      const passId = (params.get("id") || "BMV-001").trim().toUpperCase();
+
+      let passData = null;
+      if (isFirebaseReady && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(passId).get();
+        if (doc.exists) passData = doc.data();
+      } else {
+        const local = JSON.parse(localStorage.getItem(COLLECTION_NAME) || "{}");
+        passData = local[passId] || { id: passId, name: "Guest Pass", used: false };
+      }
+
+      document.getElementById("g-id").innerText = passId;
+      document.getElementById("g-name").innerText = passData ? passData.name : "Pass Not Found";
+
+      const stEl = document.getElementById("g-status");
+      if (passData && passData.used) {
+        stEl.className = "pill used";
+        stEl.innerText = "Scanned / Used";
+      } else {
+        stEl.className = "pill active";
+        stEl.innerText = "Active";
+      }
+
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: window.location.href,
+        width: 190,
+        height: 190,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    initGuestPass();
+  </script>
+</body>
+</html>

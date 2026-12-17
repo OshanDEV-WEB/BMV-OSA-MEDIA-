@@ -5,460 +5,259 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>ගුරු සම්භාවනා 2026 — Admin & Gate Scanner</title>
-  <script src="https://unpkg.com/html5-qrcode"></script>
+  <title>ගුරු සම්භාවනා 2026 — Official Pass</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #f2f2f7;
-      --bg-grad-a: rgba(10, 132, 255, .18);
-      --bg-grad-b: rgba(94, 92, 230, .14);
-      --surface: rgba(255, 255, 255, .72);
-      --surface-solid: #ffffff;
-      --material: rgba(255, 255, 255, .62);
-      --stroke: rgba(60, 60, 67, .12);
-      --stroke-strong: rgba(255, 255, 255, .9);
+      --glow-a: rgba(10, 132, 255, .22);
+      --glow-b: rgba(94, 92, 230, .16);
+      --card: #ffffff;
       --label: #000000;
       --label-2: rgba(60, 60, 67, .62);
       --label-3: rgba(60, 60, 67, .38);
+      --sep: rgba(60, 60, 67, .16);
       --fill: rgba(120, 120, 128, .12);
-      --fill-2: rgba(120, 120, 128, .2);
       --blue: #007aff;
-      --green: #34c759;
+      --green-bg: rgba(52, 199, 89, .16);
       --green-ink: #1f8a3b;
-      --orange: #ff9f0a;
+      --orange-bg: rgba(255, 159, 10, .2);
       --orange-ink: #b86e00;
-      --red: #ff3b30;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 40px rgba(0, 0, 0, .08);
-      --r-lg: 28px;
-      --r-md: 20px;
-      --r-sm: 14px;
+      --qr-fg: #000000;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #000000;
-        --bg-grad-a: rgba(10, 132, 255, .28);
-        --bg-grad-b: rgba(94, 92, 230, .22);
-        --surface: rgba(28, 28, 30, .72);
-        --surface-solid: #1c1c1e;
-        --material: rgba(44, 44, 46, .6);
-        --stroke: rgba(255, 255, 255, .1);
-        --stroke-strong: rgba(255, 255, 255, .14);
+        --glow-a: rgba(10, 132, 255, .32);
+        --glow-b: rgba(94, 92, 230, .24);
+        --card: #1c1c1e;
         --label: #ffffff;
         --label-2: rgba(235, 235, 245, .62);
         --label-3: rgba(235, 235, 245, .32);
-        --fill: rgba(120, 120, 128, .24);
-        --fill-2: rgba(120, 120, 128, .36);
+        --sep: rgba(255, 255, 255, .16);
+        --fill: rgba(120, 120, 128, .28);
         --blue: #0a84ff;
-        --green: #30d158;
+        --green-bg: rgba(48, 209, 88, .2);
         --green-ink: #32d74b;
-        --orange: #ff9f0a;
+        --orange-bg: rgba(255, 159, 10, .24);
         --orange-ink: #ffb340;
-        --red: #ff453a;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .5);
       }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Noto Sans Sinhala", "Iskoola Pota", system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
+      font-size: 16px; line-height: 1.4; letter-spacing: -0.01em;
       color: var(--label);
       background:
-        radial-gradient(60% 40% at 15% 0%, var(--bg-grad-a), transparent 70%),
-        radial-gradient(50% 40% at 100% 10%, var(--bg-grad-b), transparent 70%),
+        radial-gradient(70% 45% at 20% 0%, var(--glow-a), transparent 70%),
+        radial-gradient(60% 45% at 100% 15%, var(--glow-b), transparent 70%),
         var(--bg);
       background-attachment: fixed;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       -webkit-font-smoothing: antialiased;
     }
     .hidden { display: none !important; }
-    button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
-    button { cursor: pointer; border: 0; background: none; }
+
+    /* ---------- Wallet pass ---------- */
+    .ticket {
+      width: 100%; max-width: 400px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.06)) drop-shadow(0 18px 36px rgba(0,0,0,.16));
+    }
+    .part { background: var(--card); }
+    .top {
+      border-radius: 32px 32px 0 0; overflow: hidden;
+      -webkit-mask:
+        radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+    }
+    .bottom {
+      border-radius: 0 0 32px 32px;
+      -webkit-mask:
+        radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+    }
+
+    .hero {
+      position: relative; padding: 26px 24px 24px; text-align: center; color: #fff;
+      background:
+        radial-gradient(90% 80% at 85% 0%, rgba(255,255,255,.28), transparent 60%),
+        linear-gradient(160deg, #5ac8fa 0%, #007aff 50%, #5e5ce6 100%);
+    }
+    .logo-wrap {
+      width: 84px; height: 84px; margin: 0 auto 14px;
+      border-radius: 22px; background: rgba(255,255,255,.95);
+      display: grid; place-items: center; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,.22), inset 0 1px 0 #fff;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .logo-fallback { font-weight: 800; font-size: 22px; color: #007aff; letter-spacing: -0.02em; }
+    .date-chip {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.22);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      font-size: 13px; font-weight: 600;
+    }
+    .hero h1 { margin: 12px 0 2px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.035em; }
+    .hero p { margin: 0; font-size: 14px; font-weight: 500; opacity: .88; }
+
+    .details { padding: 8px 24px 26px; }
+    .detail {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 54px;
+    }
+    .detail + .detail { border-top: 1px solid var(--sep); }
+    .detail .k { font-size: 15px; color: var(--label-2); }
+    .detail .v { font-size: 17px; font-weight: 600; text-align: right; word-break: break-word; }
+    #g-id { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 700; }
+    .pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pill.active { background: var(--green-bg); color: var(--green-ink); }
+    .pill.used { background: var(--orange-bg); color: var(--orange-ink); }
+
+    /* perforation line */
+    .perf { height: 0; margin: 0 26px; border-top: 2px dashed var(--sep); }
+
+    .qr-section { padding: 26px 24px 22px; text-align: center; }
+    .qr-frame {
+      display: inline-block; padding: 14px; border-radius: 24px; background: #fff;
+      box-shadow: 0 0 0 1px rgba(60,60,67,.1), 0 8px 24px rgba(0,0,0,.08);
+    }
+    #qrcode img, #qrcode canvas { display: block; border-radius: 6px; }
+    .qr-note { margin: 16px 8px 0; font-size: 14px; color: var(--label-2); }
+
+    .contact { padding: 0 24px 26px; }
+    .contact-title { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--label-2); }
+    .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .call {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .call:active { transform: scale(.96); opacity: .85; }
+    .call svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .call.primary { background: var(--blue); color: #fff; }
+    .call.secondary { background: var(--fill); color: var(--label); }
     :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 2px; }
 
-    /* ---------- Materials ---------- */
-    .glass {
-      background: var(--surface);
-      -webkit-backdrop-filter: saturate(180%) blur(28px);
-      backdrop-filter: saturate(180%) blur(28px);
-      border: 1px solid var(--stroke-strong);
-      box-shadow: var(--shadow);
+    /* ---------- Presented by ---------- */
+    .presented {
+      margin-top: 26px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
+    .presented .small { font-size: 13px; color: var(--label-2); }
+    .presented .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .presented .mini-logo {
+      width: 34px; height: 34px; border-radius: 10px; background: #fff; object-fit: contain; padding: 3px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .presented .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
 
-    /* ---------- Buttons ---------- */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 50px; padding: 0 22px;
-      border-radius: 999px;
-      font-weight: 600; font-size: 17px;
-      transition: transform .15s ease, opacity .15s ease, background .2s ease;
-    }
-    .btn:active { transform: scale(.97); opacity: .85; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-tinted { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
-    .btn-gray { background: var(--fill); color: var(--label); }
-    .btn-sm { min-height: 36px; padding: 0 16px; font-size: 15px; }
-    .btn-block { width: 100%; }
-
-    /* ---------- Login ---------- */
-    #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .login-card { width: 100%; max-width: 380px; border-radius: 36px; padding: 36px 28px 28px; text-align: center; }
-    .app-icon {
-      width: 76px; height: 76px; margin: 0 auto 18px;
-      border-radius: 18px;
-      background: linear-gradient(160deg, #5ac8fa 0%, #007aff 55%, #5e5ce6 100%);
-      display: grid; place-items: center;
-      box-shadow: 0 10px 28px rgba(0, 122, 255, .38), inset 0 1px 0 rgba(255,255,255,.5);
-    }
-    .app-icon svg { width: 40px; height: 40px; }
-    .login-card h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
-    .login-card p { margin: 8px 0 22px; color: var(--label-2); font-size: 15px; }
-    .field {
-      width: 100%; min-height: 50px; padding: 0 16px;
-      border-radius: var(--r-sm); border: 0;
-      background: var(--fill); text-align: center; font-size: 17px;
-      margin-bottom: 12px;
-    }
-    .field::placeholder { color: var(--label-3); }
-    .field:focus { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); background: var(--surface-solid); }
-    .err { margin: 12px 0 0 !important; color: var(--red) !important; font-weight: 600; font-size: 14px !important; }
-    .shake { animation: shake .4s; }
-    @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
-
-    /* ---------- App shell ---------- */
-    #protected-app { max-width: 720px; margin: 0 auto; padding: 0 16px 120px; }
-    .navbar {
-      position: sticky; top: 0; z-index: 30;
-      margin: 0 -16px; padding: 14px 16px 12px;
-      background: color-mix(in srgb, var(--bg) 70%, transparent);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      backdrop-filter: saturate(180%) blur(24px);
-      border-bottom: 1px solid var(--stroke);
-    }
-    .nav-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .large-title { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; }
-    .nav-sub { margin: 2px 0 0; font-size: 13px; color: var(--label-2); }
-    .icon-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--fill); display: grid; place-items: center; color: var(--red);
-      transition: transform .15s ease;
-    }
-    .icon-btn:active { transform: scale(.92); }
-    .icon-btn svg { width: 20px; height: 20px; }
-
-    /* Segmented control */
-    .segmented {
-      position: relative; display: grid; grid-template-columns: 1fr 1fr;
-      margin-top: 14px; padding: 3px; border-radius: 11px; background: var(--fill);
-    }
-    .segmented .thumb {
-      position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
-      border-radius: 9px; background: var(--surface-solid);
-      box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04);
-      transition: transform .3s cubic-bezier(.3, 1.2, .5, 1);
-    }
-    .segmented[data-tab="bulk"] .thumb { transform: translateX(100%); }
-    .segmented button {
-      position: relative; z-index: 1; min-height: 32px; border-radius: 9px;
-      font-size: 14px; font-weight: 600; color: var(--label-2);
-      transition: color .2s ease;
-    }
-    .segmented button.active { color: var(--label); }
-
-    /* ---------- Sections ---------- */
-    .stack { display: grid; gap: 22px; margin-top: 22px; }
-    .section-title { margin: 0 0 8px 16px; font-size: 13px; font-weight: 500; color: var(--label-2); }
-    .section-note { margin: 8px 16px 0; font-size: 13px; color: var(--label-2); }
-    .group { border-radius: var(--r-md); overflow: hidden; background: var(--surface-solid); border: 1px solid var(--stroke); }
-    .row {
-      display: flex; align-items: center; gap: 12px;
-      min-height: 52px; padding: 0 16px;
-    }
-    .row + .row { border-top: 1px solid var(--stroke); margin-left: 16px; padding-left: 0; }
-    .row label { flex: 0 0 38%; font-size: 16px; }
-    .row input {
-      flex: 1; min-width: 0; min-height: 50px; border: 0; background: transparent;
-      text-align: right; font-size: 16px; color: var(--label-2);
-    }
-    .row input:focus { outline: none; color: var(--label); }
-    .row input::placeholder { color: var(--label-3); }
-    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
-
-    textarea.notes {
-      display: block; width: 100%; min-height: 130px; resize: vertical;
-      border: 0; border-radius: var(--r-md);
-      padding: 14px 16px; background: var(--surface-solid);
-      border: 1px solid var(--stroke);
-      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; line-height: 1.6;
-    }
-    textarea.notes:focus { outline: 3px solid color-mix(in srgb, var(--blue) 40%, transparent); }
-    .file-btn { position: relative; overflow: hidden; }
-    .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .status { min-height: 20px; margin: 10px 16px 0; font-size: 14px; font-weight: 600; color: var(--blue); }
-
-    /* ---------- Scanner ---------- */
-    .scanner-card { border-radius: var(--r-lg); padding: 14px; }
-    .scanner-head { text-align: center; padding: 8px 8px 14px; }
-    .scanner-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
-    .scanner-head p { margin: 4px 0 0; font-size: 14px; color: var(--label-2); }
-    .live-dot {
-      display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 0 0 rgba(52, 199, 89, .6);
-      animation: pulse 2s infinite; vertical-align: 1px;
-    }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(52, 199, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); } }
-    #qr-reader {
-      border-radius: 22px; overflow: hidden; background: #000 !important;
-      border: 0 !important; min-height: 280px;
-    }
-    #qr-reader video { border-radius: 22px; }
-    /* Restyle html5-qrcode built-in UI */
-    #qr-reader__dashboard { padding: 14px 12px 16px !important; background: #1c1c1e; color: #fff; }
-    #qr-reader__dashboard_section_csr { color: #ebebf5; font-size: 14px; }
-    #qr-reader__dashboard button {
-      min-height: 40px; padding: 0 18px; margin: 4px; border-radius: 999px !important; border: 0 !important;
-      background: #0a84ff !important; color: #fff !important; font-weight: 600; font-size: 15px;
-    }
-    #qr-reader__dashboard select {
-      min-height: 38px; border-radius: 10px; border: 0; padding: 0 10px; background: #2c2c2e; color: #fff;
-    }
-    #qr-reader__dashboard a { color: #64d2ff !important; }
-    #qr-reader__status_span { color: #ebebf5 !important; background: transparent !important; }
-    #qr-reader img[alt="Info icon"] { display: none; }
-
-    /* Result bottom sheet */
-    .sheet-scrim {
-      position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .25);
-      opacity: 0; pointer-events: none; transition: opacity .3s ease;
-    }
-    .sheet-scrim.show { opacity: 1; pointer-events: auto; }
-    #scan-box {
-      position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50;
-      width: calc(100% - 24px); max-width: 460px;
-      transform: translate(-50%, 140%);
-      transition: transform .45s cubic-bezier(.2, .9, .25, 1.05);
-      border-radius: 34px; padding: 14px 24px 24px; text-align: center;
-      background: var(--surface);
-      -webkit-backdrop-filter: saturate(180%) blur(32px);
-      backdrop-filter: saturate(180%) blur(32px);
-      border: 1px solid var(--stroke-strong);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
-    }
-    #scan-box.show { transform: translate(-50%, 0); }
-    .grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--fill-2); margin: 0 auto 18px; }
-    .status-icon {
-      width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%;
-      display: grid; place-items: center; color: #fff;
-    }
-    .status-icon svg { width: 34px; height: 34px; }
-    #scan-badge { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
-    #scan-name { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; word-break: break-word; }
-    #scan-id {
-      display: inline-block; margin: 10px 0 0; padding: 4px 12px; border-radius: 999px;
-      background: var(--fill); font-size: 14px; font-weight: 600; color: var(--label-2);
-      font-variant-numeric: tabular-nums;
-    }
-    #scan-next-btn { margin-top: 20px; }
-    #scan-box.ok .status-icon { background: var(--green); box-shadow: 0 8px 24px rgba(52, 199, 89, .45); }
-    #scan-box.ok #scan-badge { color: var(--green-ink); }
-    #scan-box.warn .status-icon { background: var(--orange); box-shadow: 0 8px 24px rgba(255, 159, 10, .45); }
-    #scan-box.warn #scan-badge { color: var(--orange-ink); }
-    #scan-box.bad .status-icon { background: var(--red); box-shadow: 0 8px 24px rgba(255, 59, 48, .45); }
-    #scan-box.bad #scan-badge { color: var(--red); }
-
-    /* ---------- Passes list ---------- */
-    .list-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 16px 8px; }
-    .list-head .section-title { margin: 0; }
-    .count-pill { font-size: 13px; font-weight: 600; color: var(--label-2); }
-    #passes-tbody .pass {
-      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-    }
-    #passes-tbody .pass + .pass { border-top: 1px solid var(--stroke); margin-left: 16px; padding-left: 0; }
-    .avatar {
-      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 700; font-size: 16px; color: #fff;
-      background: linear-gradient(160deg, #64d2ff, #0a84ff);
-    }
-    .pass-main { flex: 1; min-width: 0; }
-    .pass-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pass-meta { font-size: 13px; color: var(--label-2); font-variant-numeric: tabular-nums; }
-    .pills { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .pill {
-      padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
-    }
-    .pill.green { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green-ink); }
-    .pill.orange { background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--orange-ink); }
-    .pill.gray { background: var(--fill); color: var(--label-2); }
-    .empty { padding: 36px 16px; text-align: center; color: var(--label-2); font-size: 15px; }
-
-    @media (min-width: 640px) {
-      .large-title { font-size: 36px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+    .ticket { animation: rise .6s cubic-bezier(.2, .9, .25, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ticket { animation: none; } }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================= -->
-  <!-- PASSWORD LOGIN SCREEN                                     -->
-  <!-- ========================================================= -->
-  <div id="login-screen">
-    <div class="glass login-card" id="login-card">
-      <div class="app-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/>
-          <rect x="8" y="8" width="8" height="8" rx="1.5"/>
-        </svg>
-      </div>
-      <h1>Admin & Gate Access</h1>
-      <p>ඇතුළු වීමට මුරපදය ඇතුළත් කරන්න</p>
-
-      <input id="admin-pass-input" class="field" type="password" placeholder="Password" autocomplete="current-password"
-        onkeydown="if(event.key==='Enter') unlockPanel()" />
-      <button onclick="unlockPanel()" class="btn btn-primary btn-block">Unlock</button>
-      <p id="login-err" class="err hidden">මුරපදය වැරදියි!</p>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- PROTECTED DASHBOARD                                       -->
-  <!-- ========================================================= -->
-  <div id="protected-app" class="hidden">
-    <header class="navbar">
-      <div class="nav-top">
-        <div>
-          <h1 class="large-title">ගුරු සම්භාවනා</h1>
-          <p class="nav-sub">BMV OSA Media · 26 Dec 2026</p>
+  <main class="ticket">
+    <!-- Top: logo, event, guest info -->
+    <section class="part top">
+      <div class="hero">
+        <div class="logo-wrap">
+          <!-- ඔබේ BMV Logo image URL/path එක මෙතැනට දමන්න (උදා: bmv-logo.png) -->
+          <img id="event-logo" src="bmv-logo.png" alt="BMV Logo"
+            onerror="this.classList.add('hidden'); document.getElementById('fallback-badge').classList.remove('hidden');" />
+          <div id="fallback-badge" class="logo-fallback hidden">BMV</div>
         </div>
-        <button onclick="lockPanel()" class="icon-btn" aria-label="Lock">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-          </svg>
-        </button>
+        <span class="date-chip">2026 දෙසැම්බර් 26 · බ/ බිබිලේගම මහා විද්‍යාලය</span>
+        <h1>ගුරු සම්භාවනා</h1>
+        <p>Official Entry & Vehicle Pass</p>
       </div>
-      <div class="segmented" id="segmented" data-tab="scanner" role="tablist">
-        <div class="thumb"></div>
-        <button onclick="showTab('scanner')" id="tab-scanner" class="active" role="tab">Gate Scanner</button>
-        <button onclick="showTab('bulk')" id="tab-bulk" role="tab">Bulk & SMS</button>
-      </div>
-    </header>
 
-    <!-- TAB 1: CONTINUOUS FAST GATE SCANNER -->
-    <section id="panel-scanner" class="stack">
-      <div class="glass scanner-card">
-        <div class="scanner-head">
-          <h2><span class="live-dot"></span>Gate Scanner</h2>
-          <p>එක දිගට QR Scan කරන්න — ඊළඟ එක ස්වයංක්‍රීයව සූදානම්</p>
+      <div class="details">
+        <div class="detail">
+          <span class="k">ආරාධිතයා</span>
+          <span id="g-name" class="v">Loading…</span>
         </div>
-        <div id="qr-reader"></div>
+        <div class="detail">
+          <span class="k">Pass ID</span>
+          <span id="g-id" class="v">—</span>
+        </div>
+        <div class="detail">
+          <span class="k">Status</span>
+          <span id="g-status" class="pill active">Active</span>
+        </div>
       </div>
     </section>
 
-    <!-- Scan result sheet -->
-    <div id="scan-scrim" class="sheet-scrim" onclick="resetScannerBox()"></div>
-    <div id="scan-box" class="hidden-sheet" role="status" aria-live="polite">
-      <div class="grabber"></div>
-      <div class="status-icon" id="scan-icon"></div>
-      <p id="scan-badge"></p>
-      <h3 id="scan-name"></h3>
-      <span id="scan-id"></span>
-      <button id="scan-next-btn" onclick="resetScannerBox()" class="btn btn-gray btn-block hidden">
-        ඊළඟ QR එක Scan කරන්න
-      </button>
-    </div>
-
-    <!-- TAB 2: BULK UPLOAD & TEXT.LK SMS -->
-    <section id="panel-bulk" class="stack hidden">
-
-      <!-- API & Contact Settings -->
-      <div>
-        <h2 class="section-title">Text.lk SMS & contacts</h2>
-        <div class="group">
-          <div class="row"><label for="api-token">API Token</label>
-            <input id="api-token" type="password" placeholder="Required" /></div>
-          <div class="row"><label for="sender-id">Sender ID</label>
-            <input id="sender-id" type="text" value="BMV OSA" placeholder="BMV OSA" /></div>
-          <div class="row"><label for="proxy-url">Proxy URL</label>
-            <input id="proxy-url" type="text" placeholder="Optional · https://…" /></div>
-          <div class="row"><label for="contact-2">Second contact</label>
-            <input id="contact-2" type="tel" placeholder="07XXXXXXXX" /></div>
-        </div>
-        <div class="actions">
-          <button onclick="saveConfig()" class="btn btn-tinted btn-sm">Save settings</button>
-        </div>
+    <!-- Bottom: QR + contact -->
+    <section class="part bottom">
+      <div class="perf"></div>
+      <div class="qr-section">
+        <div class="qr-frame"><div id="qrcode"></div></div>
+        <p class="qr-note">ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR Code එක පෙන්වන්න</p>
       </div>
 
-      <!-- Bulk Upload -->
-      <div>
-        <h2 class="section-title">Add guests</h2>
-        <div class="group">
-          <div class="row"><label for="id-prefix">ID prefix</label>
-            <input id="id-prefix" type="text" value="BMV-" /></div>
-          <div class="row"><label for="pass-page-url">Pass page URL</label>
-            <input id="pass-page-url" type="text" placeholder="…/pass.html" /></div>
+      <div class="contact">
+        <p class="contact-title">Contact</p>
+        <div class="contact-row">
+          <a href="tel:0761967619" class="call primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            0761967619
+          </a>
+          <!-- දෙවන දුරකථන අංකය මෙතැන වෙනස් කරන්න -->
+          <a id="second-contact-link" href="tel:07XXXXXXXX" class="call secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <span id="second-contact-text">07XXXXXXXX</span>
+          </a>
         </div>
-        <p class="section-note">එක් පේළියකට <code>Name,07XXXXXXXX</code> ලෙස paste කරන්න හෝ CSV file එකක් තෝරන්න. Pass IDs (BMV-001…) ස්වයංක්‍රීයව සෑදේ.</p>
-
-        <div style="margin-top:14px">
-          <textarea id="bulk-input" class="notes" rows="5" placeholder="Mr. K. Perera, 0771234567&#10;Mrs. S. Silva, 0719876543"></textarea>
-        </div>
-
-        <div class="actions" style="justify-content: space-between;">
-          <span class="btn btn-gray btn-sm file-btn">Choose CSV
-            <input type="file" accept=".csv,.txt" onchange="handleCsvFile(event)" />
-          </span>
-          <button onclick="processBulkUpload()" class="btn btn-primary btn-sm">Generate IDs & save</button>
-        </div>
-        <p id="bulk-status" class="status" role="status"></p>
-
-        <button onclick="sendBulkSmsToAll()" class="btn btn-green btn-block" style="margin-top:8px">
-          Send SMS to all guests
-        </button>
-      </div>
-
-      <!-- Generated Passes -->
-      <div>
-        <div class="list-head">
-          <h3 class="section-title">Generated passes</h3>
-          <span class="count-pill"><span id="total-passes">0</span> total</span>
-        </div>
-        <div class="group" id="passes-tbody"></div>
       </div>
     </section>
-  </div>
+  </main>
+
+  <!-- Presented by -->
+  <footer class="presented">
+    <span class="small">Proudly presented by</span>
+    <div class="brand">
+      <img src="bmv-logo.png" alt="" class="mini-logo" onerror="this.style.display='none'" />
+      <span class="brand-name">BMV OSA</span>
+    </div>
+    <span class="small">OSA Media</span>
+  </footer>
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION (ඔබගේ Password, Firebase Config සහ Second Number මෙහි දමන්න)
-    // =========================================================================
-    const ADMIN_PASSWORD = "BMV2026";
-    const DEFAULT_SECOND_CONTACT = "07XXXXXXXX";
-
     const firebaseConfig = {
-      apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
+     apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
     authDomain: "guru-sambhavana-2026.firebaseapp.com",
     projectId: "guru-sambhavana-2026",
     storageBucket: "guru-sambhavana-2026.firebasestorage.app",
     messagingSenderId: "780704208236",
-    messagingSenderId: "BMV OSA",
     appId: "1:780704208236:web:b1978043240314e44b4f49"
     };
 
+    const SECOND_CONTACT = "07XXXXXXXX"; // දෙවන අංකය මෙහි දමන්න
     const COLLECTION_NAME = "guru_sambhavana_passes";
-    const CFG_KEY = "bmv_osa_admin_cfg_v1";
+
+    document.getElementById("second-contact-text").innerText = SECOND_CONTACT;
+    document.getElementById("second-contact-link").href = "tel:" + SECOND_CONTACT;
+
     const isFirebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
     let db = null;
     if (isFirebaseReady) {
@@ -466,339 +265,51 @@
       db = firebase.firestore();
     }
 
-    let passesMap = {};
-    let scanner = null;
-    let scanLock = false;
-    let scanTimer = null;
+    async function initGuestPass() {
+      const params = new URLSearchParams(window.location.search);
+      const passId = (params.get("id") || "BMV-001").trim().toUpperCase();
 
-    const ICONS = {
-      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-      warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>',
-      bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'
-    };
+      document.getElementById("g-id").innerText = passId;
 
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function unlockPanel() {
-      const val = document.getElementById("admin-pass-input").value;
-      if (val === ADMIN_PASSWORD) {
-        document.getElementById("login-err").classList.add("hidden");
-        document.getElementById("login-screen").classList.add("hidden");
-        document.getElementById("protected-app").classList.remove("hidden");
-        loadConfigToUI();
-        loadPasses();
-        showTab("scanner");
-      } else {
-        document.getElementById("login-err").classList.remove("hidden");
-        const card = document.getElementById("login-card");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-      }
-    }
-
-    function lockPanel() {
-      stopScanner();
-      resetScannerBox();
-      document.getElementById("admin-pass-input").value = "";
-      document.getElementById("protected-app").classList.add("hidden");
-      document.getElementById("login-screen").classList.remove("hidden");
-    }
-
-    function showTab(tab) {
-      document.getElementById("panel-scanner").classList.toggle("hidden", tab !== "scanner");
-      document.getElementById("panel-bulk").classList.toggle("hidden", tab !== "bulk");
-
-      document.getElementById("segmented").dataset.tab = tab;
-      document.getElementById("tab-scanner").classList.toggle("active", tab === "scanner");
-      document.getElementById("tab-bulk").classList.toggle("active", tab === "bulk");
-
-      if (tab === "scanner") startScanner();
-      else { stopScanner(); resetScannerBox(); }
-    }
-
-    function getDefaultPassPageUrl() {
-      const loc = window.location;
-      const baseDir = loc.href.substring(0, loc.href.lastIndexOf("/") + 1);
-      return baseDir + "pass.html";
-    }
-
-    function getCfg() {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
-      return {
-        token: saved.token || "",
-        senderId: saved.senderId || "BMV OSA",
-        proxyUrl: saved.proxyUrl || "",
-        contact2: saved.contact2 || DEFAULT_SECOND_CONTACT,
-        passPageUrl: saved.passPageUrl || getDefaultPassPageUrl()
-      };
-    }
-
-    function loadConfigToUI() {
-      const c = getCfg();
-      document.getElementById("api-token").value = c.token;
-      document.getElementById("sender-id").value = c.senderId;
-      document.getElementById("proxy-url").value = c.proxyUrl;
-      document.getElementById("contact-2").value = c.contact2;
-      document.getElementById("pass-page-url").value = c.passPageUrl;
-    }
-
-    function saveConfig() {
-      const c = {
-        token: document.getElementById("api-token").value.trim(),
-        senderId: document.getElementById("sender-id").value.trim() || "BMV OSA",
-        proxyUrl: document.getElementById("proxy-url").value.trim(),
-        contact2: document.getElementById("contact-2").value.trim() || DEFAULT_SECOND_CONTACT,
-        passPageUrl: document.getElementById("pass-page-url").value.trim() || getDefaultPassPageUrl()
-      };
-      localStorage.setItem(CFG_KEY, JSON.stringify(c));
-      document.getElementById("bulk-status").innerText = "✓ Settings saved";
-    }
-
-    async function loadPasses() {
-      if (isFirebaseReady && db) {
-        const snap = await db.collection(COLLECTION_NAME).get();
-        passesMap = {};
-        snap.forEach(d => { passesMap[d.id] = { id: d.id, ...d.data() }; });
-      } else {
-        passesMap = JSON.parse(localStorage.getItem(COLLECTION_NAME) || "{}");
-      }
-      renderTable();
-    }
-
-    async function persistPass(obj) {
-      passesMap[obj.id] = obj;
-      if (isFirebaseReady && db) {
-        await db.collection(COLLECTION_NAME).doc(obj.id).set(obj);
-      } else {
-        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesMap));
-      }
-    }
-
-    function normalizePhone(raw) {
-      let digits = (raw || "").replace(/\D+/g, "");
-      if (digits.startsWith("0") && digits.length === 10) {
-        digits = "94" + digits.slice(1);
-      }
-      return digits;
-    }
-
-    async function processBulkUpload() {
-      const prefix = (document.getElementById("id-prefix").value || "BMV-").trim().toUpperCase();
-      const rawText = document.getElementById("bulk-input").value.trim();
-      if (!rawText) return;
-
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      let nextNum = Object.keys(passesMap).length + 1;
-      let added = 0;
-
-      for (const line of lines) {
-        const parts = line.split(/[,;\t]/).map(s => s.trim());
-        if (parts.length < 2) continue;
-        const name = parts[0];
-        const phone = normalizePhone(parts[1]);
-        if (!name || !phone) continue;
-
-        let newId;
-        do {
-          newId = `${prefix}${String(nextNum).padStart(3, "0")}`;
-          nextNum++;
-        } while (passesMap[newId]);
-
-        await persistPass({
-          id: newId,
-          name,
-          phone,
-          used: false,
-          smsSent: false
-        });
-        added++;
-      }
-
-      document.getElementById("bulk-input").value = "";
-      document.getElementById("bulk-status").innerText = `✓ ${added} passes generated & saved`;
-      renderTable();
-    }
-
-    function handleCsvFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        document.getElementById("bulk-input").value = ev.target.result;
-      };
-      reader.readAsText(file);
-    }
-
-    function buildSmsMessage(pass, cfg) {
-      const sep = cfg.passPageUrl.includes("?") ? "&" : "?";
-      const qrLink = `${cfg.passPageUrl}${sep}id=${encodeURIComponent(pass.id)}`;
-      const contactLine = `Contact: 0761967619 / ${cfg.contact2}`;
-      return `Dear ${pass.name}, Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: ${pass.id}. ${qrLink} ${contactLine}`;
-    }
-
-    async function sendBulkSmsToAll() {
-      const cfg = getCfg();
-      if (!cfg.token) {
-        document.getElementById("bulk-status").innerText = "⚠ Text.lk API Token එක ඇතුළත් කර Save කරන්න.";
-        return;
-      }
-
-      const list = Object.values(passesMap);
-      if (!list.length) return;
-
-      const endpoint = cfg.proxyUrl || "https://app.text.lk/api/v3/sms/send";
-      let sentCount = 0;
-
-      for (const p of list) {
-        if (!p.phone) continue;
-        const msg = buildSmsMessage(p, cfg);
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${cfg.token}`,
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              recipient: p.phone,
-              sender_id: cfg.senderId,
-              type: "plain",
-              message: msg
-            })
-          });
-          if (res.ok) {
-            p.smsSent = true;
-            await persistPass(p);
-            sentCount++;
-          }
-        } catch (_) {}
-        document.getElementById("bulk-status").innerText = `Sending… ${sentCount} / ${list.length}`;
-      }
-
-      document.getElementById("bulk-status").innerText = `✓ SMS sent to ${sentCount} / ${list.length} guests`;
-      renderTable();
-    }
-
-    function renderTable() {
-      const wrap = document.getElementById("passes-tbody");
-      const list = Object.values(passesMap);
-      document.getElementById("total-passes").innerText = list.length;
-
-      if (!list.length) {
-        wrap.innerHTML = `<div class="empty">තවම passes නැත. ඉහත guests එකතු කරන්න.</div>`;
-        return;
-      }
-
-      wrap.innerHTML = list.map(p => `
-        <div class="pass">
-          <div class="avatar">${esc((p.name || "?").replace(/^(Mr|Mrs|Miss|Ms|Dr|Rev)\.?\s+/i, "").trim().charAt(0).toUpperCase() || "?")}</div>
-          <div class="pass-main">
-            <div class="pass-name">${esc(p.name)}</div>
-            <div class="pass-meta">${esc(p.id)} · ${esc(p.phone)}</div>
-          </div>
-          <div class="pills">
-            <span class="pill ${p.smsSent ? "green" : "gray"}">SMS ${p.smsSent ? "sent" : "pending"}</span>
-            <span class="pill ${p.used ? "orange" : "green"}">${p.used ? "Scanned" : "Ready"}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // =========================================================================
-    // CONTINUOUS FAST SCANNER
-    // =========================================================================
-    function beep(freq = 950, ms = 140) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.value = 0.15;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, ms);
-      } catch (_) {}
-      try { if (navigator.vibrate) navigator.vibrate(freq > 600 ? 40 : [60, 40, 60]); } catch (_) {}
-    }
-
-    function startScanner() {
-      scanLock = false;
-      resetScannerBox();
-      if (scanner) return;
-      scanner = new Html5QrcodeScanner("qr-reader", { fps: 12, qrbox: { width: 220, height: 220 } }, false);
-      scanner.render(onScan);
-    }
-
-    function stopScanner() {
-      clearTimeout(scanTimer);
-      scanLock = false;
-      if (scanner) {
-        scanner.clear().catch(() => {});
-        scanner = null;
-      }
-    }
-
-    function resetScannerBox() {
-      clearTimeout(scanTimer);
-      scanLock = false;
-      document.getElementById("scan-box").classList.remove("show");
-      document.getElementById("scan-scrim").classList.remove("show");
-      document.getElementById("scan-next-btn").classList.add("hidden");
-    }
-
-    function presentSheet(state, badgeText, name, id, showNext) {
-      const box = document.getElementById("scan-box");
-      box.classList.remove("ok", "warn", "bad");
-      box.classList.add(state);
-      document.getElementById("scan-icon").innerHTML = ICONS[state];
-      document.getElementById("scan-badge").innerText = badgeText;
-      document.getElementById("scan-name").innerText = name;
-      document.getElementById("scan-id").innerText = id;
-      document.getElementById("scan-next-btn").classList.toggle("hidden", !showNext);
-      box.classList.add("show");
-      document.getElementById("scan-scrim").classList.add("show");
-    }
-
-    async function onScan(decodedText) {
-      if (scanLock) return;
-      scanLock = true;
-      clearTimeout(scanTimer);
-
-      let code = decodedText.trim();
-      try {
-        if (decodedText.includes("id=")) {
-          code = new URL(decodedText).searchParams.get("id") || code;
+      function applyPassUI(passData) {
+        document.getElementById("g-name").innerText = passData ? passData.name : "Pass Not Found";
+        const stEl = document.getElementById("g-status");
+        if (passData && passData.used) {
+          stEl.className = "pill used";
+          stEl.innerText = "Scanned / Used";
+        } else {
+          stEl.className = "pill active";
+          stEl.innerText = "Active";
         }
-      } catch (_) {}
-      code = code.toUpperCase();
+      }
 
       if (isFirebaseReady && db) {
-        const doc = await db.collection(COLLECTION_NAME).doc(code).get();
-        if (doc.exists) passesMap[code] = { id: doc.id, ...doc.data() };
-      }
-
-      const p = passesMap[code];
-
-      if (p && !p.used) {
-        p.used = true;
-        p.usedAt = new Date().toISOString();
-        await persistPass(p);
-        beep(980, 140);
-        presentSheet("ok", "වැඩේ හරි — Verified", p.name, p.id, false);
-        scanTimer = setTimeout(resetScannerBox, 2400);
-      } else if (p && p.used) {
-        beep(440, 220);
-        presentSheet("warn", "දැනටමත් Scan කර ඇත", p.name, p.id, true);
+        // Real-time listener: updates automatically when scanned at the gate
+        db.collection(COLLECTION_NAME).doc(passId).onSnapshot((doc) => {
+          const data = doc.exists ? doc.data() : null;
+          applyPassUI(data);
+        }, (err) => {
+          console.error("Firestore live update error:", err);
+        });
       } else {
-        beep(260, 240);
-        presentSheet("bad", "Invalid pass", "හඳුනා නොගත් Pass එකකි", code, true);
+        const local = JSON.parse(localStorage.getItem(COLLECTION_NAME) || "{}");
+        const passData = local[passId] || { id: passId, name: "Guest Pass", used: false };
+        applyPassUI(passData);
       }
+
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: window.location.href,
+        width: 190,
+        height: 190,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
     }
+
+    initGuestPass();
   </script>
 </body>
 </html>

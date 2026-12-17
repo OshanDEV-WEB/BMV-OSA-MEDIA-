@@ -1,3 +1,2965 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Sender ID ඉල්ලුම්පත්‍රය
+ලංකාවේ භූමිකම්පා සිතියම්
+ඉන්ටර්නෙට් බිඳ වැටීමක් නැත
+Starlink ප්‍රමාද විමසුම
+A/L ප්‍රතිඵල නිකුත් වීම
+කවුන්ට්ඩවුන් ලයිව් මඟ පෙන්වීම
+Teacher's Day Quotes
+Alternative Speed Tests
+Starlink ඩිලිවරි ප්‍රමාදයක්
+V380 Pro M3U8 Setup
+මඩුගස්තලාව නායයෑම් රූපයක්
+සුළි කුණාටු අනතුරු ඇඟවීම
+වර්ගීකරණ පද්ධති හැඳින්වීම
+ශ්‍රී ලංකා කාලගුණ විශ්ලේෂණ සිතියම
+කාමරය පිළිවෙළට සකස් කිරීම
+CSP සහ IP ලිපිනය
+IP ලිපිනය හඳුනාගැනීම
+נעדר OTP Verification System
+උසස් පෙළ ප්‍රතිඵල ඇස්තමේන්තුව
+ලාභම SMS Gateway
+Building Restoration Prompt
+පින්තූරයේ ගුණත්වය ඉහළ නැංවීම
+Starlink Support Message
+සිංහල ප්‍රශ්න පිළිතුරු අංක පිළිවෙළට
+OBS සඳහා ATEM Multiview පෙනුම
+2026 A/L ප්‍රතිඵල නිකුත් වන කාලය
+Conversation with Gemini
+me meka ywnn api nsite ki qr ekathyna meki hdmu neda site ka enakm
+
+ඔව්, හරියටම හරි! Text.lk approval එක එනකම් බලාගෙන ඉන්නේ නැතුව, දැන්ම අපි Digital Vehicle Pass + QR Scanner Web App එක හදාගෙන ඉමු. එතකොට Sender ID එක approve වුණු සැණින් අපිට කෙලින්ම SMS ටික යවන්න පුළුවන්.
+
+අපි මේක තනි Single-File Web App (index.html) එකක් විදිහට (GitHub Pages වලට දාන්න ලේසි වෙන්න, light iOS-style glassmorphism පෙනුමකින්) හදමු.
+
+මේ System එකේ තියෙන්න ඕන කොටස් 3:
+Guest Vehicle Pass View (?pass=BMV-001):
+
+ආරාධිතයාට SMS එකෙන් යන ලින්ක් එක open කළාම, ගුරු සම්භාවනා 2026 නිල ලාංඡනය/නම සමඟ ගුරුවරයාගේ නම, වාහන අංකය, Pass ID එක සහ QR Code එක ලස්සන Digital Pass Card එකක් විදිහට පෙනෙනවා (Screenshot එකක් ගහගන්න හෝ Download කරගන්න පුළුවන් විදිහට).
+
+Gate QR Scanner View (?mode=scan):
+
+ගේට්ටුවේ ඉන්න කෙනාට ෆෝන් එකෙන් කැමරාව open කරලා QR එක Scan කළාම VALID (ඇතුළු වීමට අවසර ඇත) ද, ALREADY USED (දැනටමත් ඇතුළු වී ඇත) ද කියලා එසැණින් check කරන්න පුළුවන්.
+
+Admin Panel (?mode=admin):
+
+ඔබට ආරාධිතයන්ගේ නම් සහ වාහන අංක ඇතුළත් කරලා Pass ටික හදාගන්න, ලින්ක් ටික copy කරගන්න සහ Text.lk Bulk SMS වලට කෙලින්ම upload කරන්න පුළුවන් CSV file එක download කරගන්න පුළුවන්.
+
+පටන් ගන්න කලින් මේ දේවල් ටික කියන්න:
+Database එක විදිහට මොකක්ද පාවිච්චි කරන්නේ?
+
+Firebase Firestore (Real-time sync වෙන නිසා ගේට්ටු කිහිපයකින් එකවර Scan කළත් Used කියලා එසැණින් update වෙනවා — ඔබ ළඟ දැනටමත් Firebase project එකක් තියෙනවා නම් config එක දාන්න විතරයි තියෙන්නේ).
+
+නැත්නම් Google Apps Script + Google Sheet (Sheet එකේ තියෙන list එකෙන් check වෙන විදිහට).
+
+Vehicle Pass එකේ පෙනෙන්න ඕන විස්තර (Fields) මොනවාද?
+
+උදා: ගුරුවරයාගේ/ආරාධිතයාගේ නම, වාහන අංකය, Pass ID (BMV-001), Gate අංකය / Parking Zone (උදා: Main Gate / VIP Parking) — තව මොනවා හරි එකතු වෙන්න ඕනද?
+
+ඔබ කැමති ක්‍රමය (Firebase ද, Google Sheet ද) සහ Pass එකේ තියෙන්න ඕන විස්තර ටික කියන්න, මම සම්පූර්ණ Web App එකේ Code එක හදලා දෙන්නම්!
+
+Firabse
+
+හරි, Firebase Firestore සමඟ සම්බන්ධ වන සම්පූර්ණ Digital Vehicle Pass + QR Gate Scanner + Admin & Text.lk CSV Export පද්ධතිය තනි Single-File Web App (index.html) එකක් ලෙස පහත සකස් කර ඇත.
+
+මෙම ගොනුවේ ඇති විශේෂාංග:
+
+Guest Pass View (?pass=BMV-001): ආරාධිතයාගේ නම, වාහන අංකය, Gate/Parking Zone, Pass ID සහ QR Code එක ලස්සන iOS-glassmorphism Digital Pass Card එකක් ලෙස පෙන්වයි.
+
+Gate QR Scanner (?mode=scan): ෆෝන් එකේ කැමරාවෙන් QR Code එක Scan කළ සැණින් Firestore database එක පරීක්ෂා කර VALID PASS ද, ALREADY USED ද, නැතිනම් INVALID PASS ද යන්න පෙන්වන අතර, valid නම් එසැණින් used ලෙස mark කරයි (ගේට්ටු කිහිපයකින් එකවර scan කළත් duplicate ඇතුළු වීම වළක්වයි).
+
+Admin Panel (?mode=admin): අලුත් Vehicle Pass සෑදීම, Pass ලැයිස්තුව බැලීම/මකා දැමීම සහ Text.lk Bulk SMS වලට කෙලින්ම upload කළ හැකි vehicle_passes_sms.csv ගොනුව download කර ගැනීම.
+
+index.html (සම්පූර්ණ Web App Code එක)
+HTML
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගුරු සම්භාවනා 2026 — Vehicle Pass & QR Gate System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    body {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e0efff 45%, #f8fbff 100%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease infinite;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased p-4 md:p-6">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Top Navigation Bar -->
+    <header class="glass-card rounded-3xl px-5 py-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+          B/Bibilegama Maha Vidyalaya • OSA Media
+        </span>
+        <h1 class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">
+          ගුරු සම්භාවනා 2026 — Vehicle Pass
+        </h1>
+      </div>
+
+      <nav class="flex items-center gap-2 text-xs md:text-sm font-semibold">
+        <button onclick="switchMode('pass')" id="nav-pass" class="px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition">
+          Pass View
+        </button>
+        <button onclick="switchMode('scan')" id="nav-scan" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Gate Scanner
+        </button>
+        <button onclick="switchMode('admin')" id="nav-admin" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Admin & CSV
+        </button>
+      </nav>
+    </header>
+
+    <!-- Status / Config Warning Banner -->
+    <div id="config-banner" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs md:text-sm">
+      <strong>සැකසුම (Setup):</strong> Code එකේ ඇති <code>firebaseConfig</code> කොටසට ඔබගේ Firebase Project විස්තර ඇතුළත් කරන්න. දැනට Local Demo Mode (Browser storage) ක්‍රියාත්මක වේ.
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: GUEST DIGITAL VEHICLE PASS                        -->
+    <!-- ========================================================= -->
+    <section id="view-pass" class="space-y-4">
+      <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+          <div>
+            <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Official Vehicle E-Pass</p>
+            <h2 class="text-xl font-extrabold text-slate-900">ගුරු සම්භාවනා — 2026</h2>
+            <p class="text-xs text-slate-500">2026 දෙසැම්බර් 26 • බ/ බිබිලේගම මහා විද්‍යාලය</p>
+          </div>
+          <span id="pass-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+            ACTIVE
+          </span>
+        </div>
+
+        <!-- Pass ID Lookup Bar (for testing or direct entry) -->
+        <div class="flex gap-2 mb-5">
+          <input id="lookup-pass-id" type="text" placeholder="Pass ID (උදා: BMV-001)"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button onclick="loadPassByInput()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+            බලන්න
+          </button>
+        </div>
+
+        <!-- Pass Details -->
+        <div id="pass-content" class="space-y-3 bg-white/70 rounded-2xl p-4 border border-slate-200/70">
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Pass ID:</span>
+            <span id="p-id" class="font-bold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">ආරාධිතයා / ගුරුවරයා:</span>
+            <span id="p-name" class="font-bold text-slate-900 text-right">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">වාහන අංකය:</span>
+            <span id="p-vehicle" class="font-extrabold text-blue-700">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Gate / Parking:</span>
+            <span id="p-gate" class="font-semibold text-slate-800">—</span>
+          </div>
+        </div>
+
+        <!-- QR Code Container -->
+        <div class="mt-6 flex flex-col items-center justify-center bg-white rounded-2xl p-5 border border-slate-200/80">
+          <div id="qrcode" class="p-2 bg-white rounded-xl"></div>
+          <p id="qr-caption" class="text-[11px] text-slate-500 mt-3 text-center">
+            ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR කේතය පෙන්වන්න
+          </p>
+        </div>
+
+        <button onclick="window.print()" class="mt-5 w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">
+          Print / Save PDF Pass
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: GATE QR SCANNER                                   -->
+    <!-- ========================================================= -->
+    <section id="view-scan" class="hidden">
+      <div class="glass-card rounded-3xl p-6 max-w-md mx-auto">
+        <div class="text-center mb-4">
+          <h2 class="text-lg font-extrabold text-slate-900">Gate QR Pass Scanner</h2>
+          <p class="text-xs text-slate-500">වාහනයේ QR Code එක කැමරාවට යොමු කර Verify කරන්න</p>
+        </div>
+
+        <div id="qr-reader" class="rounded-2xl overflow-hidden border border-slate-200 bg-black"></div>
+
+        <div id="scan-result" class="hidden mt-5 p-4 rounded-2xl text-center border">
+          <div id="scan-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2"></div>
+          <h3 id="scan-name" class="text-base font-bold text-slate-900"></h3>
+          <p id="scan-vehicle" class="text-sm font-extrabold text-blue-700 mt-1"></p>
+          <p id="scan-meta" class="text-xs text-slate-600 mt-1"></p>
+          <button onclick="resumeScanner()" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+            ඊළඟ QR එක Scan කරන්න
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: ADMIN PANEL & TEXT.LK CSV EXPORT                  -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">අලුත් Vehicle Pass සාදන්න</h2>
+            <p class="text-xs text-slate-500">දත්ත ඇතුළත් කළ පසු Pass Link එක සහ Text.lk CSV ලැයිස්තුව සෑදේ</p>
+          </div>
+          <button onclick="exportTextLkCSV()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold shadow-sm transition">
+            Download Text.lk CSV
+          </button>
+        </div>
+
+        <form id="create-pass-form" onsubmit="handleCreatePass(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pass ID</label>
+            <input id="in-id" type="text" required placeholder="BMV-001"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">දුරකථන අංකය (947XXXXXXXX)</label>
+            <input id="in-phone" type="text" required placeholder="94771234567"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ආරාධිතයාගේ / ගුරුවරයාගේ නම</label>
+            <input id="in-name" type="text" required placeholder="Mr. K. Perera"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">වාහන අංකය</label>
+            <input id="in-vehicle" type="text" required placeholder="WP CAB-1234"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gate / Parking Zone</label>
+            <input id="in-gate" type="text" value="Main Gate — Guest Parking"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+              + Pass එක Save කරන්න
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pass List Table -->
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">සාදන ලද Passes (<span id="pass-count">0</span>)</h3>
+        <table class="w-full text-left border-collapse text-xs md:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-3">ID</th>
+              <th class="py-2 pr-3">නම</th>
+              <th class="py-2 pr-3">වාහනය</th>
+              <th class="py-2 pr-3">තත්ත්වය</th>
+              <th class="py-2">Link / Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK (Compat for easy single-file setup) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. ඔබගේ FIREBASE CONFIG එක මෙතැනට ඇතුළත් කරන්න
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+
+    if (isFirebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    } else {
+      document.getElementById("config-banner").classList.remove("hidden");
+    }
+
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+    let passesCache = {};
+    let qrScannerInstance = null;
+
+    // Seed initial sample pass if empty
+    const defaultSamples = {
+      "BMV-001": {
+        id: "BMV-001",
+        name: "Mr. K. Perera (Guest)",
+        phone: "94770000001",
+        vehicle: "WP CAB-1234",
+        gate: "Main Gate — VIP Parking",
+        used: false,
+        usedAt: null
+      }
+    };
+
+    async function loadAllPasses() {
+      if (isFirebaseConfigured && db) {
+        const snap = await db.collection(COLLECTION_NAME).get();
+        passesCache = {};
+        snap.forEach(doc => {
+          passesCache[doc.id] = { id: doc.id, ...doc.data() };
+        });
+      } else {
+        const saved = localStorage.getItem(COLLECTION_NAME);
+        passesCache = saved ? JSON.parse(saved) : { ...defaultSamples };
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function savePass(passObj) {
+      passesCache[passObj.id] = passObj;
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(passObj.id).set(passObj);
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function deletePass(id) {
+      delete passesCache[id];
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(id).delete();
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION & URL PARAMS (?pass=BMV-001, ?mode=scan, ?mode=admin)
+    // =========================================================================
+    function switchMode(mode) {
+      ["pass", "scan", "admin"].forEach(m => {
+        document.getElementById("view-" + m).classList.toggle("hidden", m !== mode);
+        const btn = document.getElementById("nav-" + m);
+        if (m === mode) {
+          btn.className = "px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition";
+        }
+      });
+
+      if (mode === "scan") {
+        startScanner();
+      } else {
+        stopScanner();
+      }
+      if (mode === "admin") {
+        renderAdminTable();
+      }
+    }
+
+    // =========================================================================
+    // 3. PASS VIEW & QR GENERATION
+    // =========================================================================
+    function getPassUrl(passId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?pass=${encodeURIComponent(passId)}`;
+    }
+
+    function renderPassCard(passId) {
+      const pass = passesCache[passId];
+      const qrEl = document.getElementById("qrcode");
+      qrEl.innerHTML = "";
+
+      if (!pass) {
+        document.getElementById("p-id").innerText = passId || "—";
+        document.getElementById("p-name").innerText = "Pass හමු නොවීය";
+        document.getElementById("p-vehicle").innerText = "—";
+        document.getElementById("p-gate").innerText = "—";
+        return;
+      }
+
+      document.getElementById("p-id").innerText = pass.id;
+      document.getElementById("p-name").innerText = pass.name;
+      document.getElementById("p-vehicle").innerText = pass.vehicle;
+      document.getElementById("p-gate").innerText = pass.gate;
+
+      const pill = document.getElementById("pass-status-pill");
+      if (pass.used) {
+        pill.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+        pill.innerText = "USED";
+      } else {
+        pill.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+        pill.innerText = "ACTIVE";
+      }
+
+      const passUrl = getPassUrl(pass.id);
+      new QRCode(qrEl, {
+        text: passUrl,
+        width: 180,
+        height: 180,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function loadPassByInput() {
+      const val = document.getElementById("lookup-pass-id").value.trim().toUpperCase();
+      if (val) renderPassCard(val);
+    }
+
+    // =========================================================================
+    // 4. GATE QR SCANNER & VERIFICATION
+    // =========================================================================
+    function startScanner() {
+      document.getElementById("scan-result").classList.add("hidden");
+      if (qrScannerInstance) {
+        qrScannerInstance.resume().catch(() => {});
+        return;
+      }
+      qrScannerInstance = new Html5QrcodeScanner(
+        "qr-reader",
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        false
+      );
+      qrScannerInstance.render(onScanSuccess);
+    }
+
+    function stopScanner() {
+      if (qrScannerInstance) {
+        qrScannerInstance.clear().catch(() => {});
+        qrScannerInstance = null;
+      }
+    }
+
+    async function onScanSuccess(decodedText) {
+      if (qrScannerInstance) {
+        try { qrScannerInstance.pause(true); } catch (e) {}
+      }
+
+      let code = decodedText.trim();
+      try {
+        if (decodedText.includes("pass=")) {
+          code = new URL(decodedText).searchParams.get("pass") || code;
+        }
+      } catch (_) {}
+      code = code.toUpperCase();
+
+      // Refresh latest state from Firestore if available
+      if (isFirebaseConfigured && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(code).get();
+        if (doc.exists) {
+          passesCache[code] = { id: doc.id, ...doc.data() };
+        }
+      }
+
+      const pass = passesCache[code];
+      const box = document.getElementById("scan-result");
+      const badge = document.getElementById("scan-badge");
+      const nameEl = document.getElementById("scan-name");
+      const vehEl = document.getElementById("scan-vehicle");
+      const metaEl = document.getElementById("scan-meta");
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-amber-50", "border-amber-200", "bg-rose-50", "border-rose-200");
+
+      if (pass && !pass.used) {
+        pass.used = true;
+        pass.usedAt = new Date().toISOString();
+        await savePass(pass);
+
+        box.classList.add("bg-emerald-50", "border-emerald-200");
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-emerald-600 text-white";
+        badge.innerText = "✓ VALID — ඇතුළු වීමට අවසර ඇත";
+        nameEl.innerText = pass.name;
+        vehEl.innerText = "වාහනය: " + pass.vehicle;
+        metaEl.innerText = `${pass.id} • ${pass.gate}`;
+      } else if (pass && pass.used) {
+        box.classList.add("bg-amber-50", "border-amber-200");
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-amber-500 text-white";
+        badge.innerText = "⚠ ALREADY USED — දැනටමත් Scan කර ඇත";
+        nameEl.innerText = pass.name;
+        vehEl.innerText = "වාහනය: " + pass.vehicle;
+        metaEl.innerText = `${pass.id} • Used earlier`;
+      } else {
+        box.classList.add("bg-rose-50", "border-rose-200");
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-rose-600 text-white";
+        badge.innerText = "✕ INVALID PASS — වලංගු නොවේ";
+        nameEl.innerText = "හඳුනා නොගත් Pass එකකි";
+        vehEl.innerText = "";
+        metaEl.innerText = "Scanned: " + decodedText;
+      }
+    }
+
+    function resumeScanner() {
+      document.getElementById("scan-result").classList.add("hidden");
+      if (qrScannerInstance) {
+        try { qrScannerInstance.resume(); } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 5. ADMIN FORM & TEXT.LK CSV EXPORT
+    // =========================================================================
+    async function handleCreatePass(e) {
+      e.preventDefault();
+      const id = document.getElementById("in-id").value.trim().toUpperCase();
+      const phone = document.getElementById("in-phone").value.trim();
+      const name = document.getElementById("in-name").value.trim();
+      const vehicle = document.getElementById("in-vehicle").value.trim().toUpperCase();
+      const gate = document.getElementById("in-gate").value.trim();
+
+      await savePass({
+        id,
+        phone,
+        name,
+        vehicle,
+        gate,
+        used: false,
+        usedAt: null
+      });
+
+      e.target.reset();
+      document.getElementById("in-gate").value = "Main Gate — Guest Parking";
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-table-body");
+      const list = Object.values(passesCache);
+      document.getElementById("pass-count").innerText = list.length;
+
+      tbody.innerHTML = list.map(p => {
+        const url = getPassUrl(p.id);
+        return `
+          <tr>
+            <td class="py-2.5 pr-3 font-bold">${p.id}</td>
+            <td class="py-2.5 pr-3">${p.name}</td>
+            <td class="py-2.5 pr-3 font-semibold text-blue-700">${p.vehicle}</td>
+            <td class="py-2.5 pr-3">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.used ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">
+                ${p.used ? 'Used' : 'Active'}
+              </span>
+            </td>
+            <td class="py-2.5 flex items-center gap-2">
+              <button onclick="switchMode('pass'); renderPassCard('${p.id}')" class="text-blue-600 underline text-xs font-semibold">Open</button>
+              <button onclick="deletePass('${p.id}')" class="text-rose-600 text-xs font-semibold">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportTextLkCSV() {
+      const list = Object.values(passesCache);
+      const rows = [["phone", "name", "pass_id", "vehicle", "pass_url"]];
+      list.forEach(p => {
+        rows.push([
+          `"${p.phone || ""}"`,
+          `"${p.name}"`,
+          `"${p.id}"`,
+          `"${p.vehicle}"`,
+          `"${getPassUrl(p.id)}"`
+        ]);
+      });
+      const csvContent = "data:text/csv;charset=utf-8," + rows.map(r => r.join(",")).join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "guru_sambhavana_vehicle_passes_textlk.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE ON LOAD
+    // =========================================================================
+    (async function init() {
+      await loadAllPasses();
+      const params = new URLSearchParams(window.location.search);
+      const passParam = params.get("pass");
+      const modeParam = params.get("mode");
+
+      if (modeParam === "scan") {
+        switchMode("scan");
+      } else if (modeParam === "admin") {
+        switchMode("admin");
+      } else {
+        switchMode("pass");
+        const targetId = passParam ? passParam.toUpperCase() : Object.keys(passesCache)[0] || "BMV-001";
+        renderPassCard(targetId);
+      }
+    })();
+  </script>
+</body>
+</html>
+භාවිතා කරන ආකාරය
+Firebase Setup: Firebase Console එකේ අලුත් project එකක් (හෝ දැනට ඇති project එකක්) තෝරා Firestore Database සාදා, code එකේ firebaseConfig කොටසට ඔබගේ keys ඇතුළත් කරන්න (Firebase rules test/read-write ලෙස සකසා තබන්න).
+
+Host කිරීම: මෙම ගොනුව index.html ලෙස save කර GitHub Pages වෙත upload කරන්න (QR Scanner කැමරාව වැඩ කිරීමට https:// link එකක් අවශ්‍ය වේ).
+
+Passes සෑදීම & SMS: Admin & CSV tab එකට ගොස් ආරාධිතයන්ගේ දත්ත ඇතුළත් කර Download Text.lk CSV click කරන්න. Text.lk approval එක ආ පසු එම CSV එක upload කර BMV OSA Sender ID එකෙන් පණිවිඩ යවන්න.
+
+අවශ්‍ය නම් ඔබේ Firebase Config එක හෝ Pass Card එකේ අමතර field එකක් (උදා: වේලාව / ආසන අංකය / සිංහල labels) වෙනස් කරන්න ඕන නම් කියන්න, මම update කර දෙන්නම්.
+
+Vehicale number eka dnne nane mn api eya;lge namta id ekk dena bMV OSA 001 Ohoam enna eham qr ekath ywnwa link eka ekk widyta aya ape gate eke inna kenta eka digta eka eka nathuwa a=pe sytem ekn scan krpu gmn eyta msg ekk ynna ona natynnm id ekemuth ynna ona ape agrt eka in na kenta artapos sytem wala thieynne scan krpuy gmn wade hri seen eka thiyenna ona anna ehama ekk ona me sytstem ekatama text lk api ek add krnwada
+
+හරි, ඔබ කියන විදිහටම අපි system එක සම්පූර්ණයෙන්ම upgrade කරමු.
+
+Vehicle Number එක අනිවාර්ය නැත: ආරාධිතයාගේ නම, දුරකථන අංකය සහ Pass ID එක (BMV-OSA-001 වගේ — space නැතුව URL/QR වලට clean විදිහට) තිබුණම ඇති. Vehicle Number එක optional (— හෝ Not Provided ලෙස පෙන්වයි).
+
+Continuous Fast Gate Scanning (දිගටම එක දිගට Scan කිරීම): Gate එකේ ඉන්න කෙනාට හැම QR එකකටම button click කර කර ඉන්න ඕන නැත. QR එක Scan වුණු ගමන් SOUND BEEP + "VERIFY SUCCESS / වැඩේ හරි" screen එක තත්පර කිහිපයක් (උදා: තත්පර 2.5ක්) පෙන්වා, තනියමම ආයෙත් ඊළඟ QR එක scan කරන්න සූදානම් වෙයි (Auto-reset).
+
+Scan කළ සැණින් Guest ට SMS එකක් (Text.lk API): Gate එකේදී QR එක scan කර USED ලෙස mark වූ ගමන්, system එකෙන්ම Text.lk SMS API හරහා BMV OSA Sender ID එකෙන් එම ආරාධිතයාගේ ෆෝන් එකට "Welcome to Guru Sambhavana 2026! Your Pass BMV-OSA-001 has been verified at the gate." වගේ confirmation SMS එකක් යවන්න පුළුවන් (SMS toggle එක ON/OFF කරන්නත් පුළුවන්).
+
+(සටහන: Browser එකෙන්ම සෘජුවම Text.lk API එක call කරනකොට සමහර විට CORS block වෙන්න පුළුවන්; ඒ නිසා code එකේ Text.lk API call එක සමඟම Cloudflare Worker / Proxy URL එකක් දාන්න පුළුවන් විදිහත් සකසා ඇත — ඔබ දැනටමත් Cloudflare Workers භාවිතා කරන නිසා එය ඉතා පහසුයි).
+
+සම්පූර්ණ index.html (Vehicle Optional + Auto Continuous Scanner + Text.lk API)
+HTML
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගුරු සම්භාවනා 2026 — Pass & Fast Gate System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    body {
+      background: linear-gradient(135deg, #eef6ff 0%, #dceeff 50%, #f5f9ff 100%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease infinite;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased p-4 md:p-6">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <header class="glass-card rounded-3xl px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+          B/Bibilegama MV • OSA Media
+        </span>
+        <h1 class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">
+          ගුරු සම්භාවනා 2026 — Pass & Gate System
+        </h1>
+      </div>
+
+      <nav class="flex items-center gap-2 text-xs md:text-sm font-semibold">
+        <button onclick="switchMode('pass')" id="nav-pass" class="px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition">
+          Pass View
+        </button>
+        <button onclick="switchMode('scan')" id="nav-scan" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Gate Scanner
+        </button>
+        <button onclick="switchMode('admin')" id="nav-admin" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Admin & SMS
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 1. GUEST PASS VIEW                                        -->
+    <!-- ========================================================= -->
+    <section id="view-pass">
+      <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-4">
+          <div>
+            <p class="text-xs font-semibold text-blue-600 uppercase">Official Entry Pass</p>
+            <h2 class="text-xl font-extrabold text-slate-900">ගුරු සම්භාවනා — 2026</h2>
+            <p class="text-xs text-slate-500">2026 දෙසැම්බර් 26 • බ/ බිබිලේගම මහා විද්‍යාලය</p>
+          </div>
+          <span id="pass-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+            ACTIVE
+          </span>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <input id="lookup-pass-id" type="text" placeholder="Pass ID (උදා: BMV-OSA-001)"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button onclick="loadPassByInput()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+            බලන්න
+          </button>
+        </div>
+
+        <div class="space-y-2.5 bg-white/75 rounded-2xl p-4 border border-slate-200/70">
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Pass ID:</span>
+            <span id="p-id" class="font-extrabold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">නම:</span>
+            <span id="p-name" class="font-bold text-slate-900 text-right">—</span>
+          </div>
+          <div id="p-vehicle-row" class="flex justify-between text-sm">
+            <span class="text-slate-500">වාහන අංකය:</span>
+            <span id="p-vehicle" class="font-bold text-blue-700">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Gate / Zone:</span>
+            <span id="p-gate" class="font-semibold text-slate-800">—</span>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col items-center justify-center bg-white rounded-2xl p-5 border border-slate-200/80">
+          <div id="qrcode" class="p-2 bg-white rounded-xl"></div>
+          <p class="text-[11px] text-slate-500 mt-3 text-center">
+            ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR කේතය පෙන්වන්න
+          </p>
+        </div>
+
+        <button onclick="window.print()" class="mt-5 w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">
+          Print / Save PDF Pass
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. CONTINUOUS GATE QR SCANNER                             -->
+    <!-- ========================================================= -->
+    <section id="view-scan" class="hidden">
+      <div class="glass-card rounded-3xl p-6 max-w-md mx-auto">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Fast Gate Scanner</h2>
+            <p class="text-xs text-slate-500">එක දිගට QR Scan කරන්න (Auto-ready)</p>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+            <input id="auto-sms-toggle" type="checkbox" checked class="rounded text-blue-600 w-4 h-4" />
+            Scan SMS
+          </label>
+        </div>
+
+        <div id="qr-reader" class="rounded-2xl overflow-hidden border border-slate-200 bg-black"></div>
+
+        <!-- Instant Status Banner (Auto-resets after 2.6s on valid scan) -->
+        <div id="scan-result" class="hidden mt-4 p-4 rounded-2xl text-center border transition-all">
+          <div id="scan-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5"></div>
+          <h3 id="scan-name" class="text-base font-extrabold text-slate-900"></h3>
+          <p id="scan-meta" class="text-xs text-slate-600 mt-0.5"></p>
+          <p id="scan-sms-status" class="text-[11px] font-semibold text-blue-700 mt-1.5"></p>
+          <button id="manual-next-btn" onclick="resetScanUI()" class="hidden mt-3 w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            ඊළඟ QR එක Scan කරන්න
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. ADMIN PANEL, TEXT.LK API & CSV EXPORT                  -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="hidden space-y-5">
+      <!-- Text.lk API Settings -->
+      <div class="glass-card rounded-3xl p-5">
+        <h2 class="text-base font-extrabold text-slate-900 mb-1">Text.lk SMS API Settings</h2>
+        <p class="text-xs text-slate-500 mb-3">
+          QR එක Scan කළ සැණින් Guest ට SMS යැවීමට API Token එක ඇතුළත් කරන්න (CORS ගැටලුවක් ආවොත් Cloudflare Worker Proxy URL එකක් දෙන්න).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="cfg-api-token" type="password" placeholder="Text.lk API Token"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+          <input id="cfg-sender-id" type="text" value="BMV OSA" placeholder="Sender ID (BMV OSA)"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+          <input id="cfg-proxy-url" type="text" placeholder="Optional Proxy URL (https://...)"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <span id="sms-cfg-saved" class="text-xs text-emerald-700 font-semibold"></span>
+          <button onclick="saveSmsSettings()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+            Save API Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Create Pass Form (Vehicle Optional) -->
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">අලුත් Pass එකක් සාදන්න</h2>
+            <p class="text-xs text-slate-500">Vehicle Number එක නැතිනම් හිස්ව තබන්න</p>
+          </div>
+          <button onclick="exportTextLkCSV()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold shadow-sm transition">
+            Download Text.lk CSV
+          </button>
+        </div>
+
+        <form onsubmit="handleCreatePass(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pass ID (Space නැතුව)</label>
+            <input id="in-id" type="text" required placeholder="BMV-OSA-001"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">දුරකථන අංකය (947XXXXXXXX)</label>
+            <input id="in-phone" type="text" required placeholder="94771234567"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ආරාධිතයාගේ / ගුරුවරයාගේ නම</label>
+            <input id="in-name" type="text" required placeholder="Mr. K. Perera"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">වාහන අංකය (Optional)</label>
+            <input id="in-vehicle" type="text" placeholder="Optional (හිස්ව තැබිය හැක)"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gate / Entry Point</label>
+            <input id="in-gate" type="text" value="Main Entrance"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+              + Pass එක Save කරන්න
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Passes Table -->
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">සාදන ලද Passes (<span id="pass-count">0</span>)</h3>
+        <table class="w-full text-left border-collapse text-xs md:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-3">Pass ID</th>
+              <th class="py-2 pr-3">නම</th>
+              <th class="py-2 pr-3">වාහනය</th>
+              <th class="py-2 pr-3">තත්ත්වය</th>
+              <th class="py-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. FIREBASE CONFIG (ඔබගේ Firebase Project විස්තර මෙහි දමන්න)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+    const SMS_CFG_KEY = "bmv_osa_textlk_cfg";
+    let passesCache = {};
+    let qrScannerInstance = null;
+    let isScanLocked = false;
+    let autoResetTimer = null;
+
+    // Audio Beep on Scan
+    function playBeep(freq = 880, duration = 140) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration);
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 2. TEXT.LK SMS API HELPER
+    // =========================================================================
+    function getSmsSettings() {
+      const saved = localStorage.getItem(SMS_CFG_KEY);
+      return saved ? JSON.parse(saved) : { token: "", senderId: "BMV OSA", proxyUrl: "" };
+    }
+
+    function saveSmsSettings() {
+      const cfg = {
+        token: document.getElementById("cfg-api-token").value.trim(),
+        senderId: document.getElementById("cfg-sender-id").value.trim() || "BMV OSA",
+        proxyUrl: document.getElementById("cfg-proxy-url").value.trim()
+      };
+      localStorage.setItem(SMS_CFG_KEY, JSON.stringify(cfg));
+      document.getElementById("sms-cfg-saved").innerText = "✓ API Settings Save විය";
+      setTimeout(() => { document.getElementById("sms-cfg-saved").innerText = ""; }, 2500);
+    }
+
+    function loadSmsSettingsToUI() {
+      const cfg = getSmsSettings();
+      document.getElementById("cfg-api-token").value = cfg.token || "";
+      document.getElementById("cfg-sender-id").value = cfg.senderId || "BMV OSA";
+      document.getElementById("cfg-proxy-url").value = cfg.proxyUrl || "";
+    }
+
+    async function sendScanConfirmationSMS(pass) {
+      const smsEnabled = document.getElementById("auto-sms-toggle")?.checked;
+      if (!smsEnabled) return "SMS Auto-send OFF";
+      if (!pass.phone) return "දුරකථන අංකයක් නැත";
+
+      const cfg = getSmsSettings();
+      if (!cfg.token) return "API Token ඇතුළත් කර නැත";
+
+      const message = `Guru Sambhavana 2026: Welcome ${pass.name}! Your Pass (${pass.id}) has been verified at the gate. - ${cfg.senderId}`;
+      const endpoint = cfg.proxyUrl
+        ? cfg.proxyUrl
+        : "https://app.text.lk/api/v3/sms/send";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            recipient: pass.phone,
+            sender_id: cfg.senderId,
+            type: "plain",
+            message: message
+          })
+        });
+        if (res.ok) return "✓ Guest ට SMS යැවුණි";
+        return "⚠ SMS API error (Proxy අවශ්‍ය විය හැක)";
+      } catch (_) {
+        return "⚠ Network/CORS error (Proxy URL භාවිතා කරන්න)";
+      }
+    }
+
+    // =========================================================================
+    // 3. DATA LOAD / SAVE / DELETE
+    // =========================================================================
+    async function loadAllPasses() {
+      if (isFirebaseConfigured && db) {
+        const snap = await db.collection(COLLECTION_NAME).get();
+        passesCache = {};
+        snap.forEach(doc => { passesCache[doc.id] = { id: doc.id, ...doc.data() }; });
+      } else {
+        const saved = localStorage.getItem(COLLECTION_NAME);
+        passesCache = saved ? JSON.parse(saved) : {
+          "BMV-OSA-001": {
+            id: "BMV-OSA-001",
+            name: "Mr. K. Perera",
+            phone: "94770000001",
+            vehicle: "",
+            gate: "Main Entrance",
+            used: false
+          }
+        };
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function savePass(passObj) {
+      passesCache[passObj.id] = passObj;
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(passObj.id).set(passObj);
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function deletePass(id) {
+      delete passesCache[id];
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(id).delete();
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION
+    // =========================================================================
+    function switchMode(mode) {
+      ["pass", "scan", "admin"].forEach(m => {
+        document.getElementById("view-" + m).classList.toggle("hidden", m !== mode);
+        const btn = document.getElementById("nav-" + m);
+        btn.className = (m === mode)
+          ? "px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition"
+          : "px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition";
+      });
+
+      if (mode === "scan") startScanner();
+      else stopScanner();
+
+      if (mode === "admin") {
+        loadSmsSettingsToUI();
+        renderAdminTable();
+      }
+    }
+
+    // =========================================================================
+    // 5. PASS VIEW & QR
+    // =========================================================================
+    function getPassUrl(passId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?pass=${encodeURIComponent(passId)}`;
+    }
+
+    function renderPassCard(passId) {
+      const pass = passesCache[passId];
+      const qrEl = document.getElementById("qrcode");
+      qrEl.innerHTML = "";
+
+      if (!pass) {
+        document.getElementById("p-id").innerText = passId || "—";
+        document.getElementById("p-name").innerText = "Pass හමු නොවීය";
+        document.getElementById("p-vehicle-row").classList.add("hidden");
+        document.getElementById("p-gate").innerText = "—";
+        return;
+      }
+
+      document.getElementById("p-id").innerText = pass.id;
+      document.getElementById("p-name").innerText = pass.name;
+      document.getElementById("p-gate").innerText = pass.gate || "Main Entrance";
+
+      if (pass.vehicle && pass.vehicle.trim() !== "") {
+        document.getElementById("p-vehicle-row").classList.remove("hidden");
+        document.getElementById("p-vehicle").innerText = pass.vehicle;
+      } else {
+        document.getElementById("p-vehicle-row").classList.add("hidden");
+      }
+
+      const pill = document.getElementById("pass-status-pill");
+      pill.className = pass.used
+        ? "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"
+        : "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+      pill.innerText = pass.used ? "VERIFIED / USED" : "ACTIVE";
+
+      new QRCode(qrEl, {
+        text: getPassUrl(pass.id),
+        width: 185,
+        height: 185,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function loadPassByInput() {
+      const val = document.getElementById("lookup-pass-id").value.trim().toUpperCase();
+      if (val) renderPassCard(val);
+    }
+
+    // =========================================================================
+    // 6. FAST CONTINUOUS SCANNER (AUTO-RESET)
+    // =========================================================================
+    function startScanner() {
+      isScanLocked = false;
+      document.getElementById("scan-result").classList.add("hidden");
+      if (qrScannerInstance) return;
+
+      qrScannerInstance = new Html5QrcodeScanner(
+        "qr-reader",
+        { fps: 12, qrbox: { width: 220, height: 220 } },
+        false
+      );
+      qrScannerInstance.render(onScanSuccess);
+    }
+
+    function stopScanner() {
+      clearTimeout(autoResetTimer);
+      isScanLocked = false;
+      if (qrScannerInstance) {
+        qrScannerInstance.clear().catch(() => {});
+        qrScannerInstance = null;
+      }
+    }
+
+    function resetScanUI() {
+      clearTimeout(autoResetTimer);
+      isScanLocked = false;
+      document.getElementById("scan-result").classList.add("hidden");
+      document.getElementById("manual-next-btn").classList.add("hidden");
+    }
+
+    async function onScanSuccess(decodedText) {
+      if (isScanLocked) return;
+      isScanLocked = true;
+      clearTimeout(autoResetTimer);
+
+      let code = decodedText.trim();
+      try {
+        if (decodedText.includes("pass=")) {
+          code = new URL(decodedText).searchParams.get("pass") || code;
+        }
+      } catch (_) {}
+      code = code.toUpperCase();
+
+      if (isFirebaseConfigured && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(code).get();
+        if (doc.exists) passesCache[code] = { id: doc.id, ...doc.data() };
+      }
+
+      const pass = passesCache[code];
+      const box = document.getElementById("scan-result");
+      const badge = document.getElementById("scan-badge");
+      const nameEl = document.getElementById("scan-name");
+      const metaEl = document.getElementById("scan-meta");
+      const smsEl = document.getElementById("scan-sms-status");
+      const nextBtn = document.getElementById("manual-next-btn");
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-amber-50", "border-amber-300", "bg-rose-50", "border-rose-300");
+      smsEl.innerText = "";
+      nextBtn.classList.add("hidden");
+
+      if (pass && !pass.used) {
+        pass.used = true;
+        pass.usedAt = new Date().toISOString();
+        await savePass(pass);
+
+        playBeep(980, 140);
+        box.classList.add("bg-emerald-50", "border-emerald-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-emerald-600 text-white";
+        badge.innerText = "✓ වැඩේ හරි — VERIFIED";
+        nameEl.innerText = pass.name;
+        metaEl.innerText = `${pass.id}${pass.vehicle ? " • " + pass.vehicle : ""}`;
+
+        smsEl.innerText = "SMS යවමින් පවතී...";
+        const smsStatus = await sendScanConfirmationSMS(pass);
+        smsEl.innerText = smsStatus;
+
+        // Auto-ready for next vehicle in 2.6 seconds
+        autoResetTimer = setTimeout(resetScanUI, 2600);
+      } else if (pass && pass.used) {
+        playBeep(440, 220);
+        box.classList.add("bg-amber-50", "border-amber-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-amber-500 text-white";
+        badge.innerText = "⚠ දැනටමත් SCAN කර ඇත";
+        nameEl.innerText = pass.name;
+        metaEl.innerText = `${pass.id}${pass.vehicle ? " • " + pass.vehicle : ""}`;
+        nextBtn.classList.remove("hidden");
+      } else {
+        playBeep(260, 250);
+        box.classList.add("bg-rose-50", "border-rose-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-rose-600 text-white";
+        badge.innerText = "✕ වලංගු නොවේ (INVALID)";
+        nameEl.innerText = "හඳුනා නොගත් Pass එකකි";
+        metaEl.innerText = code;
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 7. ADMIN & CSV EXPORT
+    // =========================================================================
+    async function handleCreatePass(e) {
+      e.preventDefault();
+      const id = document.getElementById("in-id").value.trim().replace(/\s+/g, "-").toUpperCase();
+      const phone = document.getElementById("in-phone").value.trim();
+      const name = document.getElementById("in-name").value.trim();
+      const vehicle = document.getElementById("in-vehicle").value.trim().toUpperCase();
+      const gate = document.getElementById("in-gate").value.trim() || "Main Entrance";
+
+      await savePass({ id, phone, name, vehicle, gate, used: false });
+      e.target.reset();
+      document.getElementById("in-gate").value = "Main Entrance";
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-table-body");
+      const list = Object.values(passesCache);
+      document.getElementById("pass-count").innerText = list.length;
+
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td class="py-2.5 pr-3 font-bold">${p.id}</td>
+          <td class="py-2.5 pr-3">${p.name}</td>
+          <td class="py-2.5 pr-3 text-slate-500">${p.vehicle || "—"}</td>
+          <td class="py-2.5 pr-3">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.used ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">
+              ${p.used ? 'Verified' : 'Active'}
+            </span>
+          </td>
+          <td class="py-2.5 flex items-center gap-2.5">
+            <button onclick="switchMode('pass'); renderPassCard('${p.id}')" class="text-blue-600 underline text-xs font-semibold">Pass</button>
+            <button onclick="deletePass('${p.id}')" class="text-rose-600 text-xs font-semibold">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportTextLkCSV() {
+      const list = Object.values(passesCache);
+      const rows = [["phone", "name", "pass_id", "pass_url"]];
+      list.forEach(p => {
+        rows.push([`"${p.phone || ""}"`, `"${p.name}"`, `"${p.id}"`, `"${getPassUrl(p.id)}"`]);
+      });
+      const csv = "data:text/csv;charset=utf-8," + rows.map(r => r.join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = encodeURI(csv);
+      a.download = "guru_sambhavana_passes_textlk.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    (async function init() {
+      await loadAllPasses();
+      const params = new URLSearchParams(window.location.search);
+      const passParam = params.get("pass");
+      const modeParam = params.get("mode");
+
+      if (modeParam === "scan") switchMode("scan");
+      else if (modeParam === "admin") switchMode("admin");
+      else {
+        switchMode("pass");
+        const target = passParam ? passParam.toUpperCase() : Object.keys(passesCache)[0] || "BMV-OSA-001";
+        renderPassCard(target);
+      }
+    })();
+  </script>
+</body>
+</html>
+Text.lk API ගැන වැදගත් කරුණක්
+Browser එකෙන් සෘජුවම app.text.lk වෙත API request යවන විට CORS policy නිසා block වුවහොත්, ඔබගේ Cloudflare Worker එකකින් Bearer <TOKEN> header එක සමඟ Text.lk API එකට POST කරන පොඩි proxy endpoint එකක් සාදා Optional Proxy URL කොටසට දාන්න — එවිට කිසිදු CORS බාධාවකින් තොරව Scan වූ සැණින් SMS එක යයි.
+
+na me me sytem eknma link ejkk ynna ona qr eke therunada automa
+
+ඔව්, තේරුණා! කලින් code එකේ Scan කළාම යැවුණේ "Verified" SMS එකක්නේ. දැන් ඔබට අවශ්‍ය වන්නේ Pass එක හදනකොටම (හෝ Admin එකෙන් "Send SMS" ඔබනකොටම) Text.lk API හරහා ඒ Guest ට Pass Link එක (QR Code එක තියෙන URL එක) සහ Pass ID එක ඇතුළත් SMS එක system එකෙන්ම automatically යැවෙන විදිහට හදාගන්නයි.
+
+පහත Single-File index.html එකේ ඒක හරියටම සකස් කර ඇත:
+
+Pass හදනකොටම Auto SMS: "Send Pass Link SMS automatically when creating" checkbox එක tick කර තිබුණොත්, + Pass එක Save කරන්න එබූ ගමන් Text.lk API හරහා BMV OSA Sender ID එකෙන් ඒ Guest ට Pass Link එක සමඟ SMS එක යයි.
+
+ඕනෑම වෙලාවක "Send Link SMS" Button එක: List එකේ තියෙන ඕනෑම කෙනෙකුට නැවත SMS එක යවන්න ඕන නම් ඒ row එකේ තියෙන SMS button එක click කළ හැක.
+
+QR Code එක: SMS එකේ යන Link එක open කළාම QR Code එක පෙනේ; Gate එකේදී ඒ QR එක Scan කළාම දිගටම එක දිගට Auto-reset වෙමින් Verify වේ.
+
+Updated index.html (Pass Link Auto-SMS via Text.lk API)
+HTML
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගුරු සම්භාවනා 2026 — Pass Link SMS & Gate Scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    body {
+      background: linear-gradient(135deg, #eef6ff 0%, #dceeff 50%, #f5f9ff 100%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease infinite;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased p-4 md:p-6">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <header class="glass-card rounded-3xl px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+          B/Bibilegama MV • OSA Media
+        </span>
+        <h1 class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">
+          ගුරු සම්භාවනා 2026 — Pass & SMS System
+        </h1>
+      </div>
+
+      <nav class="flex items-center gap-2 text-xs md:text-sm font-semibold">
+        <button onclick="switchMode('pass')" id="nav-pass" class="px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition">
+          Pass View
+        </button>
+        <button onclick="switchMode('scan')" id="nav-scan" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Gate Scanner
+        </button>
+        <button onclick="switchMode('admin')" id="nav-admin" class="px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition">
+          Admin & SMS
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 1. GUEST PASS VIEW (QR CODE + PASS DETAILS)               -->
+    <!-- ========================================================= -->
+    <section id="view-pass">
+      <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-4">
+          <div>
+            <p class="text-xs font-semibold text-blue-600 uppercase">Official Entry Pass</p>
+            <h2 class="text-xl font-extrabold text-slate-900">ගුරු සම්භාවනා — 2026</h2>
+            <p class="text-xs text-slate-500">2026 දෙසැම්බර් 26 • බ/ බිබිලේගම මහා විද්‍යාලය</p>
+          </div>
+          <span id="pass-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+            ACTIVE
+          </span>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <input id="lookup-pass-id" type="text" placeholder="Pass ID (උදා: BMV-OSA-001)"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button onclick="loadPassByInput()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+            බලන්න
+          </button>
+        </div>
+
+        <div class="space-y-2.5 bg-white/75 rounded-2xl p-4 border border-slate-200/70">
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Pass ID:</span>
+            <span id="p-id" class="font-extrabold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">නම:</span>
+            <span id="p-name" class="font-bold text-slate-900 text-right">—</span>
+          </div>
+          <div id="p-vehicle-row" class="hidden flex justify-between text-sm">
+            <span class="text-slate-500">වාහන අංකය:</span>
+            <span id="p-vehicle" class="font-bold text-blue-700">—</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">Gate / Zone:</span>
+            <span id="p-gate" class="font-semibold text-slate-800">—</span>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col items-center justify-center bg-white rounded-2xl p-5 border border-slate-200/80">
+          <div id="qrcode" class="p-2 bg-white rounded-xl"></div>
+          <p class="text-[11px] text-slate-500 mt-3 text-center">
+            ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR කේතය පෙන්වන්න
+          </p>
+        </div>
+
+        <button onclick="window.print()" class="mt-5 w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">
+          Print / Save PDF Pass
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. CONTINUOUS GATE QR SCANNER                             -->
+    <!-- ========================================================= -->
+    <section id="view-scan" class="hidden">
+      <div class="glass-card rounded-3xl p-6 max-w-md mx-auto">
+        <div class="text-center mb-3">
+          <h2 class="text-lg font-extrabold text-slate-900">Fast Gate Scanner</h2>
+          <p class="text-xs text-slate-500">එක දිගට QR Scan කරන්න (Auto-ready)</p>
+        </div>
+
+        <div id="qr-reader" class="rounded-2xl overflow-hidden border border-slate-200 bg-black"></div>
+
+        <div id="scan-result" class="hidden mt-4 p-4 rounded-2xl text-center border transition-all">
+          <div id="scan-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5"></div>
+          <h3 id="scan-name" class="text-base font-extrabold text-slate-900"></h3>
+          <p id="scan-meta" class="text-xs text-slate-600 mt-0.5"></p>
+          <button id="manual-next-btn" onclick="resetScanUI()" class="hidden mt-3 w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            ඊළඟ QR එක Scan කරන්න
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. ADMIN PANEL: AUTO-SEND PASS LINK VIA TEXT.LK API       -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="hidden space-y-5">
+      <!-- Text.lk API Configuration -->
+      <div class="glass-card rounded-3xl p-5">
+        <h2 class="text-base font-extrabold text-slate-900 mb-1">Text.lk SMS API Settings</h2>
+        <p class="text-xs text-slate-500 mb-3">
+          Pass එක හදනකොටම Guest ට Link එක SMS වෙන්න API Token එක දමන්න (CORS ගැටලුවක් ආවොත් Cloudflare Worker Proxy URL එකක් දෙන්න).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="cfg-api-token" type="password" placeholder="Text.lk API Token"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+          <input id="cfg-sender-id" type="text" value="BMV OSA" placeholder="Sender ID (BMV OSA)"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+          <input id="cfg-proxy-url" type="text" placeholder="Optional Proxy URL (https://...)"
+            class="px-3 py-2 rounded-xl bg-white/90 border border-slate-200 text-xs" />
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <span id="sms-cfg-saved" class="text-xs text-emerald-700 font-semibold"></span>
+          <button onclick="saveSmsSettings()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+            Save API Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Create Pass & Auto-Send Link SMS -->
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Pass හදා Link එක SMS කරන්න</h2>
+            <p class="text-xs text-slate-500">Save කළ සැණින් Pass Link එක සහ QR URL එක SMS මගින් යයි</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200 cursor-pointer">
+            <input id="auto-send-link-toggle" type="checkbox" checked class="rounded text-blue-600 w-4 h-4" />
+            Auto-Send Link SMS
+          </label>
+        </div>
+
+        <form onsubmit="handleCreatePass(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pass ID (උදා: BMV-OSA-001)</label>
+            <input id="in-id" type="text" required placeholder="BMV-OSA-001"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">දුරකථන අංකය (947XXXXXXXX)</label>
+            <input id="in-phone" type="text" required placeholder="94771234567"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ආරාධිතයාගේ / ගුරුවරයාගේ නම</label>
+            <input id="in-name" type="text" required placeholder="Mr. K. Perera"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">වාහන අංකය (Optional)</label>
+            <input id="in-vehicle" type="text" placeholder="Optional (හිස්ව තැබිය හැක)"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gate / Entry Point</label>
+            <input id="in-gate" type="text" value="Main Entrance"
+              class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+              + Pass Save කර Link SMS යවන්න
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-sms-log" class="hidden mt-4 p-3 rounded-2xl text-xs font-semibold border"></div>
+      </div>
+
+      <!-- Passes Table -->
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">සාදන ලද Passes (<span id="pass-count">0</span>)</h3>
+        <table class="w-full text-left border-collapse text-xs md:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-3">Pass ID</th>
+              <th class="py-2 pr-3">නම</th>
+              <th class="py-2 pr-3">SMS</th>
+              <th class="py-2 pr-3">Gate</th>
+              <th class="py-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. FIREBASE CONFIG (ඔබගේ Firebase Project විස්තර මෙහි දමන්න)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+    const SMS_CFG_KEY = "bmv_osa_textlk_cfg";
+    let passesCache = {};
+    let qrScannerInstance = null;
+    let isScanLocked = false;
+    let autoResetTimer = null;
+
+    function playBeep(freq = 880, duration = 140) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration);
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 2. PASS LINK GENERATOR & TEXT.LK SMS SENDER
+    // =========================================================================
+    function getPassUrl(passId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?pass=${encodeURIComponent(passId)}`;
+    }
+
+    function getSmsSettings() {
+      const saved = localStorage.getItem(SMS_CFG_KEY);
+      return saved ? JSON.parse(saved) : { token: "", senderId: "BMV OSA", proxyUrl: "" };
+    }
+
+    function saveSmsSettings() {
+      const cfg = {
+        token: document.getElementById("cfg-api-token").value.trim(),
+        senderId: document.getElementById("cfg-sender-id").value.trim() || "BMV OSA",
+        proxyUrl: document.getElementById("cfg-proxy-url").value.trim()
+      };
+      localStorage.setItem(SMS_CFG_KEY, JSON.stringify(cfg));
+      document.getElementById("sms-cfg-saved").innerText = "✓ API Settings Save විය";
+      setTimeout(() => { document.getElementById("sms-cfg-saved").innerText = ""; }, 2500);
+    }
+
+    function loadSmsSettingsToUI() {
+      const cfg = getSmsSettings();
+      document.getElementById("cfg-api-token").value = cfg.token || "";
+      document.getElementById("cfg-sender-id").value = cfg.senderId || "BMV OSA";
+      document.getElementById("cfg-proxy-url").value = cfg.proxyUrl || "";
+    }
+
+    function showAdminLog(msg, ok = true) {
+      const el = document.getElementById("admin-sms-log");
+      el.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-amber-50", "text-amber-800", "border-amber-200");
+      el.classList.add(
+        ok ? "bg-emerald-50" : "bg-amber-50",
+        ok ? "text-emerald-800" : "text-amber-800",
+        ok ? "border-emerald-200" : "border-amber-200"
+      );
+      el.innerText = msg;
+    }
+
+    async function sendPassLinkSMS(pass) {
+      if (!pass.phone) return { ok: false, info: "දුරකථන අංකයක් ඇතුළත් කර නැත." };
+      const cfg = getSmsSettings();
+      if (!cfg.token) return { ok: false, info: "Text.lk API Token එක ඇතුළත් කර නැත." };
+
+      const passUrl = getPassUrl(pass.id);
+      const message = `Guru Sambhavana 2026 (Dec 26): Dear ${pass.name}, your Pass ID is ${pass.id}. Open QR Pass: ${passUrl} - ${cfg.senderId}`;
+      const endpoint = cfg.proxyUrl ? cfg.proxyUrl : "https://app.text.lk/api/v3/sms/send";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            recipient: pass.phone,
+            sender_id: cfg.senderId,
+            type: "plain",
+            message: message
+          })
+        });
+        if (res.ok) {
+          return { ok: true, info: `✓ ${pass.phone} අංකයට Pass Link SMS එක යවන ලදී (${pass.id}).` };
+        }
+        return { ok: false, info: `⚠ SMS යැවීමට නොහැකි විය (Status ${res.status}). Proxy URL භාවිතා කරන්න.` };
+      } catch (_) {
+        return { ok: false, info: "⚠ Browser CORS/Network block විය. Cloudflare Worker Proxy URL එකක් දාන්න." };
+      }
+    }
+
+    // =========================================================================
+    // 3. DATA LOAD / SAVE / DELETE
+    // =========================================================================
+    async function loadAllPasses() {
+      if (isFirebaseConfigured && db) {
+        const snap = await db.collection(COLLECTION_NAME).get();
+        passesCache = {};
+        snap.forEach(doc => { passesCache[doc.id] = { id: doc.id, ...doc.data() }; });
+      } else {
+        const saved = localStorage.getItem(COLLECTION_NAME);
+        passesCache = saved ? JSON.parse(saved) : {
+          "BMV-OSA-001": {
+            id: "BMV-OSA-001",
+            name: "Mr. K. Perera",
+            phone: "94770000001",
+            vehicle: "",
+            gate: "Main Entrance",
+            used: false,
+            smsSent: false
+          }
+        };
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function savePass(passObj) {
+      passesCache[passObj.id] = passObj;
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(passObj.id).set(passObj);
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    async function deletePass(id) {
+      delete passesCache[id];
+      if (isFirebaseConfigured && db) {
+        await db.collection(COLLECTION_NAME).doc(id).delete();
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesCache));
+      }
+      renderAdminTable();
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION
+    // =========================================================================
+    function switchMode(mode) {
+      ["pass", "scan", "admin"].forEach(m => {
+        document.getElementById("view-" + m).classList.toggle("hidden", m !== mode);
+        const btn = document.getElementById("nav-" + m);
+        btn.className = (m === mode)
+          ? "px-3.5 py-2 rounded-2xl bg-blue-600 text-white shadow-sm transition"
+          : "px-3.5 py-2 rounded-2xl glass-pill text-slate-700 hover:bg-white transition";
+      });
+
+      if (mode === "scan") startScanner();
+      else stopScanner();
+
+      if (mode === "admin") {
+        loadSmsSettingsToUI();
+        renderAdminTable();
+      }
+    }
+
+    // =========================================================================
+    // 5. PASS VIEW & QR
+    // =========================================================================
+    function renderPassCard(passId) {
+      const pass = passesCache[passId];
+      const qrEl = document.getElementById("qrcode");
+      qrEl.innerHTML = "";
+
+      if (!pass) {
+        document.getElementById("p-id").innerText = passId || "—";
+        document.getElementById("p-name").innerText = "Pass හමු නොවීය";
+        document.getElementById("p-vehicle-row").classList.add("hidden");
+        document.getElementById("p-gate").innerText = "—";
+        return;
+      }
+
+      document.getElementById("p-id").innerText = pass.id;
+      document.getElementById("p-name").innerText = pass.name;
+      document.getElementById("p-gate").innerText = pass.gate || "Main Entrance";
+
+      if (pass.vehicle && pass.vehicle.trim() !== "") {
+        document.getElementById("p-vehicle-row").classList.remove("hidden");
+        document.getElementById("p-vehicle").innerText = pass.vehicle;
+      } else {
+        document.getElementById("p-vehicle-row").classList.add("hidden");
+      }
+
+      const pill = document.getElementById("pass-status-pill");
+      pill.className = pass.used
+        ? "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"
+        : "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+      pill.innerText = pass.used ? "USED" : "ACTIVE";
+
+      new QRCode(qrEl, {
+        text: getPassUrl(pass.id),
+        width: 185,
+        height: 185,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function loadPassByInput() {
+      const val = document.getElementById("lookup-pass-id").value.trim().toUpperCase();
+      if (val) renderPassCard(val);
+    }
+
+    // =========================================================================
+    // 6. FAST CONTINUOUS SCANNER (AUTO-RESET)
+    // =========================================================================
+    function startScanner() {
+      isScanLocked = false;
+      document.getElementById("scan-result").classList.add("hidden");
+      if (qrScannerInstance) return;
+
+      qrScannerInstance = new Html5QrcodeScanner(
+        "qr-reader",
+        { fps: 12, qrbox: { width: 220, height: 220 } },
+        false
+      );
+      qrScannerInstance.render(onScanSuccess);
+    }
+
+    function stopScanner() {
+      clearTimeout(autoResetTimer);
+      isScanLocked = false;
+      if (qrScannerInstance) {
+        qrScannerInstance.clear().catch(() => {});
+        qrScannerInstance = null;
+      }
+    }
+
+    function resetScanUI() {
+      clearTimeout(autoResetTimer);
+      isScanLocked = false;
+      document.getElementById("scan-result").classList.add("hidden");
+      document.getElementById("manual-next-btn").classList.add("hidden");
+    }
+
+    async function onScanSuccess(decodedText) {
+      if (isScanLocked) return;
+      isScanLocked = true;
+      clearTimeout(autoResetTimer);
+
+      let code = decodedText.trim();
+      try {
+        if (decodedText.includes("pass=")) {
+          code = new URL(decodedText).searchParams.get("pass") || code;
+        }
+      } catch (_) {}
+      code = code.toUpperCase();
+
+      if (isFirebaseConfigured && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(code).get();
+        if (doc.exists) passesCache[code] = { id: doc.id, ...doc.data() };
+      }
+
+      const pass = passesCache[code];
+      const box = document.getElementById("scan-result");
+      const badge = document.getElementById("scan-badge");
+      const nameEl = document.getElementById("scan-name");
+      const metaEl = document.getElementById("scan-meta");
+      const nextBtn = document.getElementById("manual-next-btn");
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-amber-50", "border-amber-300", "bg-rose-50", "border-rose-300");
+      nextBtn.classList.add("hidden");
+
+      if (pass && !pass.used) {
+        pass.used = true;
+        pass.usedAt = new Date().toISOString();
+        await savePass(pass);
+
+        playBeep(980, 140);
+        box.classList.add("bg-emerald-50", "border-emerald-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-emerald-600 text-white";
+        badge.innerText = "✓ වැඩේ හරි — VERIFIED";
+        nameEl.innerText = pass.name;
+        metaEl.innerText = `${pass.id}${pass.vehicle ? " • " + pass.vehicle : ""}`;
+
+        autoResetTimer = setTimeout(resetScanUI, 2400);
+      } else if (pass && pass.used) {
+        playBeep(440, 220);
+        box.classList.add("bg-amber-50", "border-amber-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-amber-500 text-white";
+        badge.innerText = "⚠ දැනටමත් SCAN කර ඇත";
+        nameEl.innerText = pass.name;
+        metaEl.innerText = `${pass.id}${pass.vehicle ? " • " + pass.vehicle : ""}`;
+        nextBtn.classList.remove("hidden");
+      } else {
+        playBeep(260, 250);
+        box.classList.add("bg-rose-50", "border-rose-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-rose-600 text-white";
+        badge.innerText = "✕ වලංගු නොවේ (INVALID)";
+        nameEl.innerText = "හඳුනා නොගත් Pass එකකි";
+        metaEl.innerText = code;
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 7. ADMIN FORM & AUTO-SEND PASS LINK SMS
+    // =========================================================================
+    async function handleCreatePass(e) {
+      e.preventDefault();
+      const id = document.getElementById("in-id").value.trim().replace(/\s+/g, "-").toUpperCase();
+      const phone = document.getElementById("in-phone").value.trim();
+      const name = document.getElementById("in-name").value.trim();
+      const vehicle = document.getElementById("in-vehicle").value.trim().toUpperCase();
+      const gate = document.getElementById("in-gate").value.trim() || "Main Entrance";
+      const autoSend = document.getElementById("auto-send-link-toggle").checked;
+
+      const passObj = { id, phone, name, vehicle, gate, used: false, smsSent: false };
+      await savePass(passObj);
+
+      if (autoSend) {
+        showAdminLog("Pass Link SMS යවමින් පවතී...", true);
+        const res = await sendPassLinkSMS(passObj);
+        if (res.ok) {
+          passObj.smsSent = true;
+          await savePass(passObj);
+        }
+        showAdminLog(res.info, res.ok);
+      } else {
+        showAdminLog(`✓ ${id} Pass එක Save විය (Auto-Send OFF). Link: ${getPassUrl(id)}`, true);
+      }
+
+      e.target.reset();
+      document.getElementById("in-gate").value = "Main Entrance";
+    }
+
+    async function resendPassLink(id) {
+      const pass = passesCache[id];
+      if (!pass) return;
+      showAdminLog(`${id} සඳහා Link SMS යවමින් පවතී...`, true);
+      const res = await sendPassLinkSMS(pass);
+      if (res.ok) {
+        pass.smsSent = true;
+        await savePass(pass);
+      }
+      showAdminLog(res.info, res.ok);
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-table-body");
+      const list = Object.values(passesCache);
+      document.getElementById("pass-count").innerText = list.length;
+
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td class="py-2.5 pr-3 font-bold">${p.id}</td>
+          <td class="py-2.5 pr-3">${p.name}</td>
+          <td class="py-2.5 pr-3">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.smsSent ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              ${p.smsSent ? 'Sent' : 'Pending'}
+            </span>
+          </td>
+          <td class="py-2.5 pr-3 text-xs">${p.used ? 'Verified' : 'Active'}</td>
+          <td class="py-2.5 flex items-center gap-2">
+            <button onclick="resendPassLink('${p.id}')" class="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-bold">SMS</button>
+            <button onclick="switchMode('pass'); renderPassCard('${p.id}')" class="text-slate-700 underline text-xs font-semibold">QR</button>
+            <button onclick="deletePass('${p.id}')" class="text-rose-600 text-xs font-semibold">Del</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    (async function init() {
+      await loadAllPasses();
+      const params = new URLSearchParams(window.location.search);
+      const passParam = params.get("pass");
+      const modeParam = params.get("mode");
+
+      if (modeParam === "scan") switchMode("scan");
+      else if (modeParam === "admin") switchMode("admin");
+      else {
+        switchMode("pass");
+        const target = passParam ? passParam.toUpperCase() : Object.keys(passesCache)[0] || "BMV-OSA-001";
+        renderPassCard(target);
+      }
+    })();
+  </script>
+</body>
+</html>
+තව මොනවා හරි වෙනස් කරගන්න ඕනද (උදා: SMS එකේ එන වචන වෙනස් කරන්න හෝ Cloudflare Worker proxy code එකක් දෙන්න)?
+
+meka hri mata mehema ona bn mmn number eki name ekki dunnm system eknm automa id eki qr ekai hdgnn ona mn number name bulk widiyta upload krnne okkotoma ms eka ynna ona mehema " Dear [Name], Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: BMV-045. { link qr } Ita Psse Contact kiyl 0761967619 Thwa NUmber Ekk Thiywna Ekath Dnna ona hrida meka ape guest lata yna qr site eka eke withari lsnnata guru smawana kiyla logo eka dla ehema gate scaner ekata th admi password ona ape number sytem dna eklath ona e deka wenama site eklk qr ekath wenama ekk ona
+
+ඔබ කියන සියල්ල හරියටම තේරුණා! අපි මේක වෙනම Web Pages / Sites 2ක් විදිහට (නැතිනම් එකම domain එකේ pass.html සහ admin-gate.html විදිහට) ලස්සනට හදමු:
+
+Guest QR Pass Site (pass.html):
+
+Guests ලට SMS එකෙන් යන ලින්ක් එක (pass.html?id=BMV-045).
+
+මෙහි ගුරු සම්භාවනා Logo එක (ඔබේ header_crop.png / letterhead_top.png වල තියෙන BMV logo එක base64 හෝ image link එකෙන් දාගන්න පුළුවන්), ලස්සන iOS glassmorphism පෙනුම, Guest ගේ නම, Pass ID (BMV-045), QR Code එක සහ Contact අංක (0761967619 + දෙවන අංකය) පෙන්වයි. Guest ට වෙන කිසිම admin/scanner tab එකක් මෙහි නොපෙනේ.
+
+Admin & Fast Gate Scanner Site (gate-admin.html):
+
+Password Protected: ඇතුළු වීමට Admin Password එකක් අවශ්‍ය වේ (Default password: BMV2026 — code එකෙන් පහසුවෙන් වෙනස් කළ හැක).
+
+Bulk Upload (CSV / Excel paste): Name සහ Phone Number එකවර bulk upload කරන විට (Name,Phone හෝ CSV file / paste box), system එකෙන්ම BMV-001, BMV-002... ලෙස Pass IDs සහ QR links auto-generate කර Firebase Firestore වල save කරයි.
+
+Bulk SMS Send (Text.lk API): සියලුම දෙනාට එකවර ඔබ ඉල්ලූ ආකාරයේ SMS එක යවයි:
+Dear [Name], Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: BMV-045. Link: [QR_LINK] Contact: 0761967619 / [SECOND_NUMBER]
+
+Continuous Fast Gate Scanner: එක දිගට QR scan කරන විට sound beep + instant status + auto-reset.
+
+1. Guest QR Pass Page (pass.html)
+HTML
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගුරු සම්භාවනා 2026 — Official Pass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @keyframes bgMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    body {
+      background: linear-gradient(135deg, #eef6ff 0%, #dceeff 50%, #f7faff 100%);
+      background-size: 200% 200%;
+      animation: bgMove 12s ease infinite;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 text-slate-800 antialiased">
+
+  <div class="glass-card rounded-3xl p-6 md:p-8 w-full max-w-md">
+    <!-- Logo & Event Title -->
+    <div class="text-center border-b border-slate-200/80 pb-5">
+      <!-- ඔබේ BMV Logo image URL/path එක මෙතැනට දමන්න (උදා: bmv-logo.png) -->
+      <img id="event-logo" src="bmv-logo.png" alt="Guru Sambhavana Logo"
+        onerror="this.style.display='none'; document.getElementById('fallback-badge').classList.remove('hidden');"
+        class="w-20 h-20 mx-auto object-contain rounded-2xl mb-2" />
+      <div id="fallback-badge" class="hidden w-16 h-16 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl mb-2">
+        BMV
+      </div>
+
+      <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">
+        2026 දෙසැම්බර් 26 • බ/ බිබිලේගම මහා විද්‍යාලය
+      </span>
+      <h1 class="text-2xl font-extrabold text-slate-900 mt-1.5">ගුරු සම්භාවනා</h1>
+      <p class="text-xs text-slate-500 font-medium">Official Entry & Vehicle Pass • OSA Media</p>
+    </div>
+
+    <!-- Guest Pass Info -->
+    <div class="mt-5 bg-white/75 rounded-2xl p-4 border border-slate-200/70 space-y-2.5 text-sm">
+      <div class="flex justify-between">
+        <span class="text-slate-500">ආරාධිතයා:</span>
+        <span id="g-name" class="font-bold text-slate-900 text-right">Loading...</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Pass ID:</span>
+        <span id="g-id" class="font-extrabold text-blue-700">—</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Status:</span>
+        <span id="g-status" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="mt-5 bg-white rounded-2xl p-5 border border-slate-200/80 flex flex-col items-center">
+      <div id="qrcode" class="p-2 bg-white rounded-xl"></div>
+      <p class="text-[11px] text-slate-500 mt-3 text-center">
+        ඇතුළු වන ස්ථානයේදී (Gate) මෙම QR Code එක පෙන්වන්න
+      </p>
+    </div>
+
+    <!-- Contact Numbers (0761967619 + Second Number) -->
+    <div class="mt-5 pt-4 border-t border-slate-200/80 text-center">
+      <p class="text-xs font-bold text-slate-600 mb-1.5">Contact</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+        <a href="tel:0761967619" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition">
+          0761967619
+        </a>
+        <!-- දෙවන දුරකථන අංකය මෙතැන වෙනස් කරන්න -->
+        <a id="second-contact-link" href="tel:07XXXXXXXX" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">
+          07XXXXXXXX
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const SECOND_CONTACT = "07XXXXXXXX"; // දෙවන අංකය මෙහි දමන්න
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+
+    const secEl = document.getElementById("second-contact-link");
+    secEl.innerText = SECOND_CONTACT;
+    secEl.href = "tel:" + SECOND_CONTACT;
+
+    const isFirebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseReady) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    async function initGuestPass() {
+      const params = new URLSearchParams(window.location.search);
+      const passId = (params.get("id") || "BMV-001").trim().toUpperCase();
+
+      let passData = null;
+      if (isFirebaseReady && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(passId).get();
+        if (doc.exists) passData = doc.data();
+      } else {
+        const local = JSON.parse(localStorage.getItem(COLLECTION_NAME) || "{}");
+        passData = local[passId] || { id: passId, name: "Guest Pass", used: false };
+      }
+
+      document.getElementById("g-id").innerText = passId;
+      document.getElementById("g-name").innerText = passData ? passData.name : "Pass Not Found";
+
+      const stEl = document.getElementById("g-status");
+      if (passData && passData.used) {
+        stEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+        stEl.innerText = "SCANNED / USED";
+      } else {
+        stEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700";
+        stEl.innerText = "ACTIVE";
+      }
+
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: window.location.href,
+        width: 185,
+        height: 185,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    initGuestPass();
+  </script>
+</body>
+</html>
+2. Admin & Fast Gate Scanner Page (gate-admin.html)
+මෙහි Password Lock (BMV2026), Bulk Name + Number Upload (Auto ID BMV-001... + QR Link generation), Bulk SMS Sender (Text.lk API / Proxy) සහ Continuous Fast Gate Scanner සියල්ල ඇතුළත් වේ.
+
+HTML
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ගුරු සම්භාවනා 2026 — Admin & Gate Scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef6ff 0%, #dceeff 50%, #f5f9ff 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-6 text-slate-800 antialiased">
+
+  <!-- ========================================================= -->
+  <!-- PASSWORD LOGIN SCREEN                                     -->
+  <!-- ========================================================= -->
+  <div id="login-screen" class="min-h-[85vh] flex items-center justify-center">
+    <div class="glass-card rounded-3xl p-7 w-full max-w-sm text-center">
+      <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 mb-2">
+        BMV OSA MEDIA
+      </span>
+      <h1 class="text-xl font-extrabold text-slate-900">Admin & Gate Access</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-5">ඇතුළු වීමට මුරපදය (Password) ඇතුළත් කරන්න</p>
+
+      <input id="admin-pass-input" type="password" placeholder="Password"
+        onkeydown="if(event.key==='Enter') unlockPanel()"
+        class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm text-center mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button onclick="unlockPanel()" class="w-full py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+        Unlock System
+      </button>
+      <p id="login-err" class="text-xs text-rose-600 font-semibold mt-2 hidden">මුරපදය වැරදියි!</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROTECTED DASHBOARD                                       -->
+  <!-- ========================================================= -->
+  <div id="protected-app" class="hidden max-w-4xl mx-auto space-y-5">
+    <header class="glass-card rounded-3xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg md:text-xl font-extrabold text-slate-900">ගුරු සම්භාවනා — Admin & Gate Scanner</h1>
+        <p class="text-xs text-slate-500">Bulk Upload • Text.lk Bulk SMS • Fast Gate Scan</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs md:text-sm font-bold">
+        <button onclick="showTab('scanner')" id="tab-scanner" class="px-4 py-2 rounded-2xl bg-blue-600 text-white">
+          Gate Scanner
+        </button>
+        <button onclick="showTab('bulk')" id="tab-bulk" class="px-4 py-2 rounded-2xl bg-white/80 text-slate-700 border border-slate-200">
+          Bulk Upload & SMS
+        </button>
+        <button onclick="lockPanel()" class="px-3 py-2 rounded-2xl bg-rose-100 text-rose-700">
+          Lock
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: CONTINUOUS FAST GATE SCANNER -->
+    <section id="panel-scanner" class="glass-card rounded-3xl p-6 max-w-md mx-auto">
+      <div class="text-center mb-3">
+        <h2 class="text-lg font-extrabold text-slate-900">Fast Gate QR Scanner</h2>
+        <p class="text-xs text-slate-500">එක දිගට QR Scan කරන්න (Auto-ready)</p>
+      </div>
+
+      <div id="qr-reader" class="rounded-2xl overflow-hidden border border-slate-200 bg-black"></div>
+
+      <div id="scan-box" class="hidden mt-4 p-4 rounded-2xl text-center border">
+        <div id="scan-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5"></div>
+        <h3 id="scan-name" class="text-base font-extrabold text-slate-900"></h3>
+        <p id="scan-id" class="text-xs font-bold text-slate-600 mt-0.5"></p>
+        <button id="scan-next-btn" onclick="resetScannerBox()" class="hidden mt-3 w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+          ඊළඟ QR එක Scan කරන්න
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: BULK UPLOAD & TEXT.LK SMS -->
+    <section id="panel-bulk" class="hidden space-y-5">
+      <!-- API & Contact Settings -->
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-slate-900">Text.lk SMS & Contact Settings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <input id="api-token" type="password" placeholder="Text.lk API Token"
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200" />
+          <input id="sender-id" type="text" value="BMV OSA" placeholder="Sender ID"
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200" />
+          <input id="proxy-url" type="text" placeholder="Optional Proxy URL (https://...)"
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200" />
+          <input id="contact-2" type="text" placeholder="Second Contact (07XXXXXXXX)"
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200" />
+        </div>
+        <div class="flex justify-end">
+          <button onclick="saveConfig()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            Save Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Upload (Name, Phone per line or CSV) -->
+      <div class="glass-card rounded-3xl p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Bulk Upload (Name & Number)</h2>
+            <p class="text-xs text-slate-500">
+              එක් පේළියකට <code>Name,07XXXXXXXX</code> ලෙස paste කරන්න හෝ CSV file එකක් තෝරන්න. Pass IDs (`BMV-001`...) ස්වයංක්‍රීයව සෑදේ.
+            </p>
+          </div>
+          <input type="file" accept=".csv,.txt" onchange="handleCsvFile(event)" class="text-xs" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600">ID Prefix</label>
+            <input id="id-prefix" type="text" value="BMV-" class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-slate-200" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600">Guest Pass Page URL (`pass.html`)</label>
+            <input id="pass-page-url" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-slate-200" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="processBulkUpload()" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">
+              Generate IDs & Save
+            </button>
+          </div>
+        </div>
+
+        <textarea id="bulk-input" rows="5" placeholder="Mr. K. Perera, 0771234567&#10;Mrs. S. Silva, 0719876543"
+          class="w-full p-3.5 rounded-2xl bg-white border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="sendBulkSmsToAll()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-extrabold shadow-sm">
+            Send SMS to All Guests
+          </button>
+          <span id="bulk-status" class="text-xs font-bold text-blue-700"></span>
+        </div>
+      </div>
+
+      <!-- Generated Passes Table -->
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">Generated Passes (<span id="total-passes">0</span>)</h3>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-3">Pass ID</th>
+              <th class="py-2 pr-3">Name</th>
+              <th class="py-2 pr-3">Phone</th>
+              <th class="py-2 pr-3">SMS</th>
+              <th class="py-2">Gate</th>
+            </tr>
+          </thead>
+          <tbody id="passes-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION (ඔබගේ Password, Firebase Config සහ Second Number මෙහි දමන්න)
+    // =========================================================================
+    const ADMIN_PASSWORD = "BMV2026";
+    const DEFAULT_SECOND_CONTACT = "07XXXXXXXX";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const COLLECTION_NAME = "guru_sambhavana_passes";
+    const CFG_KEY = "bmv_osa_admin_cfg_v1";
+    const isFirebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseReady) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    }
+
+    let passesMap = {};
+    let scanner = null;
+    let scanLock = false;
+    let scanTimer = null;
+
+    function unlockPanel() {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val === ADMIN_PASSWORD) {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("protected-app").classList.remove("hidden");
+        loadConfigToUI();
+        loadPasses();
+        showTab("scanner");
+      } else {
+        document.getElementById("login-err").classList.remove("hidden");
+      }
+    }
+
+    function lockPanel() {
+      stopScanner();
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("protected-app").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+
+    function showTab(tab) {
+      document.getElementById("panel-scanner").classList.toggle("hidden", tab !== "scanner");
+      document.getElementById("panel-bulk").classList.toggle("hidden", tab !== "bulk");
+
+      document.getElementById("tab-scanner").className = tab === "scanner"
+        ? "px-4 py-2 rounded-2xl bg-blue-600 text-white"
+        : "px-4 py-2 rounded-2xl bg-white/80 text-slate-700 border border-slate-200";
+      document.getElementById("tab-bulk").className = tab === "bulk"
+        ? "px-4 py-2 rounded-2xl bg-blue-600 text-white"
+        : "px-4 py-2 rounded-2xl bg-white/80 text-slate-700 border border-slate-200";
+
+      if (tab === "scanner") startScanner();
+      else stopScanner();
+    }
+
+    function getDefaultPassPageUrl() {
+      const loc = window.location;
+      const baseDir = loc.href.substring(0, loc.href.lastIndexOf("/") + 1);
+      return baseDir + "pass.html";
+    }
+
+    function getCfg() {
+      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+      return {
+        token: saved.token || "",
+        senderId: saved.senderId || "BMV OSA",
+        proxyUrl: saved.proxyUrl || "",
+        contact2: saved.contact2 || DEFAULT_SECOND_CONTACT,
+        passPageUrl: saved.passPageUrl || getDefaultPassPageUrl()
+      };
+    }
+
+    function loadConfigToUI() {
+      const c = getCfg();
+      document.getElementById("api-token").value = c.token;
+      document.getElementById("sender-id").value = c.senderId;
+      document.getElementById("proxy-url").value = c.proxyUrl;
+      document.getElementById("contact-2").value = c.contact2;
+      document.getElementById("pass-page-url").value = c.passPageUrl;
+    }
+
+    function saveConfig() {
+      const c = {
+        token: document.getElementById("api-token").value.trim(),
+        senderId: document.getElementById("sender-id").value.trim() || "BMV OSA",
+        proxyUrl: document.getElementById("proxy-url").value.trim(),
+        contact2: document.getElementById("contact-2").value.trim() || DEFAULT_SECOND_CONTACT,
+        passPageUrl: document.getElementById("pass-page-url").value.trim() || getDefaultPassPageUrl()
+      };
+      localStorage.setItem(CFG_KEY, JSON.stringify(c));
+      document.getElementById("bulk-status").innerText = "✓ Settings Saved";
+    }
+
+    async function loadPasses() {
+      if (isFirebaseReady && db) {
+        const snap = await db.collection(COLLECTION_NAME).get();
+        passesMap = {};
+        snap.forEach(d => { passesMap[d.id] = { id: d.id, ...d.data() }; });
+      } else {
+        passesMap = JSON.parse(localStorage.getItem(COLLECTION_NAME) || "{}");
+      }
+      renderTable();
+    }
+
+    async function persistPass(obj) {
+      passesMap[obj.id] = obj;
+      if (isFirebaseReady && db) {
+        await db.collection(COLLECTION_NAME).doc(obj.id).set(obj);
+      } else {
+        localStorage.setItem(COLLECTION_NAME, JSON.stringify(passesMap));
+      }
+    }
+
+    function normalizePhone(raw) {
+      let digits = (raw || "").replace(/\D+/g, "");
+      if (digits.startsWith("0") && digits.length === 10) {
+        digits = "94" + digits.slice(1);
+      }
+      return digits;
+    }
+
+    async function processBulkUpload() {
+      const prefix = (document.getElementById("id-prefix").value || "BMV-").trim().toUpperCase();
+      const rawText = document.getElementById("bulk-input").value.trim();
+      if (!rawText) return;
+
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let nextNum = Object.keys(passesMap).length + 1;
+      let added = 0;
+
+      for (const line of lines) {
+        const parts = line.split(/[,;\t]/).map(s => s.trim());
+        if (parts.length < 2) continue;
+        const name = parts[0];
+        const phone = normalizePhone(parts[1]);
+        if (!name || !phone) continue;
+
+        let newId;
+        do {
+          newId = `${prefix}${String(nextNum).padStart(3, "0")}`;
+          nextNum++;
+        } while (passesMap[newId]);
+
+        await persistPass({
+          id: newId,
+          name,
+          phone,
+          used: false,
+          smsSent: false
+        });
+        added++;
+      }
+
+      document.getElementById("bulk-input").value = "";
+      document.getElementById("bulk-status").innerText = `✓ ${added} Passes Generated & Saved`;
+      renderTable();
+    }
+
+    function handleCsvFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById("bulk-input").value = ev.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    function buildSmsMessage(pass, cfg) {
+      const sep = cfg.passPageUrl.includes("?") ? "&" : "?";
+      const qrLink = `${cfg.passPageUrl}${sep}id=${encodeURIComponent(pass.id)}`;
+      const contactLine = `Contact: 0761967619 / ${cfg.contact2}`;
+      return `Dear ${pass.name}, Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: ${pass.id}. ${qrLink} ${contactLine}`;
+    }
+
+    async function sendBulkSmsToAll() {
+      const cfg = getCfg();
+      if (!cfg.token) {
+        document.getElementById("bulk-status").innerText = "⚠ Text.lk API Token එක ඇතුළත් කර Save කරන්න.";
+        return;
+      }
+
+      const list = Object.values(passesMap);
+      if (!list.length) return;
+
+      const endpoint = cfg.proxyUrl || "https://app.text.lk/api/v3/sms/send";
+      let sentCount = 0;
+
+      for (const p of list) {
+        if (!p.phone) continue;
+        const msg = buildSmsMessage(p, cfg);
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${cfg.token}`,
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              recipient: p.phone,
+              sender_id: cfg.senderId,
+              type: "plain",
+              message: msg
+            })
+          });
+          if (res.ok) {
+            p.smsSent = true;
+            await persistPass(p);
+            sentCount++;
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById("bulk-status").innerText = `✓ SMS Sent to ${sentCount} / ${list.length} guests`;
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("passes-tbody");
+      const list = Object.values(passesMap);
+      document.getElementById("total-passes").innerText = list.length;
+
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td class="py-2 pr-3 font-extrabold">${p.id}</td>
+          <td class="py-2 pr-3">${p.name}</td>
+          <td class="py-2 pr-3 font-mono">${p.phone}</td>
+          <td class="py-2 pr-3">
+            <span class="px-2 py-0.5 rounded-full font-bold ${p.smsSent ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              ${p.smsSent ? 'Sent' : 'Pending'}
+            </span>
+          </td>
+          <td class="py-2 font-bold ${p.used ? 'text-amber-600' : 'text-emerald-700'}">
+            ${p.used ? 'Scanned' : 'Ready'}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // CONTINUOUS FAST SCANNER
+    // =========================================================================
+    function beep(freq = 950, ms = 140) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, ms);
+      } catch (_) {}
+    }
+
+    function startScanner() {
+      scanLock = false;
+      document.getElementById("scan-box").classList.add("hidden");
+      if (scanner) return;
+      scanner = new Html5QrcodeScanner("qr-reader", { fps: 12, qrbox: { width: 220, height: 220 } }, false);
+      scanner.render(onScan);
+    }
+
+    function stopScanner() {
+      clearTimeout(scanTimer);
+      scanLock = false;
+      if (scanner) {
+        scanner.clear().catch(() => {});
+        scanner = null;
+      }
+    }
+
+    function resetScannerBox() {
+      clearTimeout(scanTimer);
+      scanLock = false;
+      document.getElementById("scan-box").classList.add("hidden");
+      document.getElementById("scan-next-btn").classList.add("hidden");
+    }
+
+    async function onScan(decodedText) {
+      if (scanLock) return;
+      scanLock = true;
+      clearTimeout(scanTimer);
+
+      let code = decodedText.trim();
+      try {
+        if (decodedText.includes("id=")) {
+          code = new URL(decodedText).searchParams.get("id") || code;
+        }
+      } catch (_) {}
+      code = code.toUpperCase();
+
+      if (isFirebaseReady && db) {
+        const doc = await db.collection(COLLECTION_NAME).doc(code).get();
+        if (doc.exists) passesMap[code] = { id: doc.id, ...doc.data() };
+      }
+
+      const p = passesMap[code];
+      const box = document.getElementById("scan-box");
+      const badge = document.getElementById("scan-badge");
+      const nameEl = document.getElementById("scan-name");
+      const idEl = document.getElementById("scan-id");
+      const nextBtn = document.getElementById("scan-next-btn");
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-amber-50", "border-amber-300", "bg-rose-50", "border-rose-300");
+      nextBtn.classList.add("hidden");
+
+      if (p && !p.used) {
+        p.used = true;
+        p.usedAt = new Date().toISOString();
+        await persistPass(p);
+        beep(980, 140);
+        box.classList.add("bg-emerald-50", "border-emerald-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-emerald-600 text-white";
+        badge.innerText = "✓ වැඩේ හරි — VERIFIED";
+        nameEl.innerText = p.name;
+        idEl.innerText = p.id;
+        scanTimer = setTimeout(resetScannerBox, 2400);
+      } else if (p && p.used) {
+        beep(440, 220);
+        box.classList.add("bg-amber-50", "border-amber-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-amber-500 text-white";
+        badge.innerText = "⚠ දැනටමත් SCAN කර ඇත";
+        nameEl.innerText = p.name;
+        idEl.innerText = p.id;
+        nextBtn.classList.remove("hidden");
+      } else {
+        beep(260, 240);
+        box.classList.add("bg-rose-50", "border-rose-300");
+        badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold mb-1.5 bg-rose-600 text-white";
+        badge.innerText = "✕ INVALID PASS";
+        nameEl.innerText = "හඳුනා නොගත් Pass එකකි";
+        idEl.innerText = code;
+        nextBtn.classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
+Deploy කිරීමට පෙර සකස් කළ යුතු දේවල් 3
+pass.html සහ gate-admin.html එකම folder එකක (උදා: GitHub Pages repository එකේ root එකේ) upload කරන්න.
+
+දෙකේම ඇති firebaseConfig වලට ඔබගේ Firebase Firestore keys දමා, DEFAULT_SECOND_CONTACT / SECOND_CONTACT තැනට දෙවන දුරකථන අංකය ඇතුළත් කරන්න.
+
+pass.html තියෙන තැනට ඔබේ Logo එක bmv-logo.png නමින් දමන්න (නැතිනම් BMV badge එක ලස්සනට පෙන්වයි).
+
+දෙවන දුරකථන අංකය සහ Admin password එක මොකක්ද කියා කිව්වොත්, මට ඒවාත් code එක ඇතුළටම දාලා ready කර දිය හැකියි.
+
+Me Firabse ekata monada krnna ona
+
+Firebase සමඟ අපේ ගුරු සම්භාවනා 2026 Pass & Gate Scanner පද්ධතිය සම්බන්ධ කරගන්න ඔබ කළ යුතු පියවර ටික පහත දැක්වේ. (මෙය එක් වරක් කළාම ඇති; ඉන්පසු Pass හැදීම, SMS යැවීම සහ Gate එකේදී QR Scan කර Used ලෙස update වීම සියල්ල cloud එකේ save වේ).
+
+පියවර 1: Firebase Project එකක් සෑදීම
+Firebase Console වෙත ගොස් Create a project (හෝ ඔබ ළඟ දැනටමත් තියෙන project එකක්) තෝරන්න.
+
+Project name එකක් දී (උදා: guru-sambhavana-2026) ඉදිරියට ගොස් project එක සාදා ගන්න.
+
+පියවර 2: Firestore Database සෑදීම
+Left menu එකෙන් Build > Firestore Database වෙත යන්න.
+
+Create database click කරන්න.
+
+Location එක ලෙස ඔබට ළඟම (උදා: asia-south1 හෝ default) තෝරා Start in test mode තෝරා Create කරන්න.
+(සටහන: Test mode තියෙනකොට අපේ pass.html සහ gate-admin.html දෙකටම read/write කරන්න පුළුවන්. උත්සවය ඉවර වුණාට පසු rules lock කරන්න).
+
+පියවර 3: Web App එක Register කර firebaseConfig ගැනීම
+Project Overview (gear icon / Settings) වෙත ගොස් Project settings open කරන්න.
+
+Your apps යටතේ Web (</>) icon එක click කරන්න.
+
+App nickname එකක් දී (උදා: BMV Pass App) Register app කරන්න.
+
+එහි පෙන්වන const firebaseConfig = { ... }; කොටස copy කරගන්න.
+
+පියවර 4: Code එකට firebaseConfig දැමීම
+ඔබ copy කරගත් firebaseConfig object එක දෙපළේම (pass.html සහ gate-admin.html යන ගොනු දෙකේම) ඇති const firebaseConfig = { ... }; වෙනුවට paste කර save කරන්න.
+
+Firebase වලින් සිදුවන කාර්යය
+Bulk Upload කරනකොට: guru_sambhavana_passes කියන collection එක ඇතුළත සෑම Pass ID එකකටම (BMV-001, BMV-002...) document එකක් හැදී Guest ගේ නම, දුරකථන අංකය, used: false සහ smsSent තත්ත්වය save වේ.
+
+Gate එකේදී Scan කරනකොට: QR එක scan කළ සැණින් Firestore එකේ එම ID එකේ used: true ලෙස update වේ. ඒ නිසා Gate දෙකකින් ෆෝන් දෙකකින් scan කළත් එකම Pass එක දෙවරක් ඇතුළු වීම වළකී.
+
+ඔබට pass.html සහ gate-admin.html දෙකටම දාන්න Second Contact Number එක සහ Admin Password එක කිව්වොත්, මම ඒවාත් දාලා ගොනු දෙක ready කර දෙන්නම්.
+
+Me Firabse code eke sender id ill na ekata ' BMV OSA " Kiyl Gthhe Eka dnnm neda
+
+ඔව්, හරියටම හරි! කලින් අපි හදපු Firebase code එකේ Sender ID එක (BMV OSA) default ලෙස සකසා තිබුණා, නමුත් එය ස්ථිරවම BMV OSA ලෙස භාවිතා වන බව පැහැදිලිව තහවුරු කරගන්නත්, අවශ්‍ය නම් code එක ඇතුළෙම DEFAULT_SENDER_ID = "BMV OSA" ලෙස fix කරගන්නත් පුළුවන්.
+
+1. Firebase Database එකේ Sender ID ගැන
+Firebase Firestore එකේ save වෙන්නේ ආරාධිතයන්ගේ දත්ත (id, name, phone, used, smsSent) පමණයි — Firebase එකට sender_id field එකක් අවශ්‍ය නැත.
+
+Sender ID (BMV OSA) භාවිතා වන්නේ Text.lk SMS API එකට request එක යවනකොට (sender_id: "BMV OSA") පමණි.
+
+2. gate-admin.html තුළ 'BMV OSA' Default ලෙස සකස් කිරීම
+ඔබගේ gate-admin.html code එකේ const ADMIN_PASSWORD = "BMV2026"; ට පහළින් පහත පේළිය එකතු කරන්න:
+
+JavaScript
+const DEFAULT_SENDER_ID = "BMV OSA";
+ඉන්පසු getCfg() function එකේ senderId කොටස පහත පරිදි තබන්න:
+
+JavaScript
+senderId: saved.senderId || DEFAULT_SENDER_ID,
+සහ loadConfigToUI() තුළ:
+
+JavaScript
+document.getElementById("sender-id").value = c.senderId || DEFAULT_SENDER_ID;
+3. Text.lk API Request එකේදී 'BMV OSA' යන ආකාරය
+sendBulkSmsToAll() තුළ Text.lk වෙත යවන JSON body එකේ sender_id ලෙස 'BMV OSA' (හෝ settings වල save කර ඇති අගය) යයි:
+
+JavaScript
+body: JSON.stringify({
+  recipient: p.phone,
+  sender_id: cfg.senderId || "BMV OSA",
+  type: "plain",
+  message: msg
+})
+(සටහන: Text.lk portal එකේ BMV OSA Sender ID එක Active වූ පසු පමණක් API හරහා එම නමින් SMS deliver වනු ඇත.)
+
+ඔබට අවශ්‍ය නම්, මට pass.html සහ gate-admin.html ගොනු දෙකේම ඔබේ Firebase Config, Second Contact Number, සහ Admin Password දමා සම්පූර්ණ files දෙක සකසා දිය හැකියි. ඒ විස්තර ටික කියන්නද?
+
+Me Msg tika ynwa hrida Eth FirABSE UPADATE UNA NANE aYA MEKA GITHUB EKATA DDADDI INDEX.HTML KIYL THIEYNN ONA NEDA
+
+ඔව්, ගැටළු දෙකටම පැහැදිලි පිළිතුර මෙන්න:
+
+1. GitHub Pages වලට දාද්දී index.html තියෙන්න ඕනෙද?
+ඔව්! GitHub Pages වලින් website එකක් host කරනකොට, ඔයාගේ link එක ([https://oshandev-web.github.io/repo-name/](https://oshandev-web.github.io/repo-name/)) open කරාම auto load වෙන්නේ index.html කියන නම තියෙන file එකයි.
+
+ඔයාට pass.html සහ gate-admin.html කියලා files දෙකක් තියෙනවා නම්, දෙකම එකම repo එකේ තියන්න පුළුවන්:
+
+index.html (ආරාධිතයන්ට SMS එකෙන් යවන Pass එක පෙන්වන page එක — pass.html එක index.html කියලා rename කරලා දාන්න. එතකොට link එක කෙටි වෙනවා: https://.../repo/?id=BMV-001)
+
+gate-admin.html (Gate එකේ scanner එක සහ admin panel එක — link එක: https://.../repo/gate-admin.html)
+
+2. SMS ටික යනවා, ඒත් Firebase update වෙන්නේ නැත්තේ ඇයි?
+Text.lk හරහා SMS ගියත් Firestore එක update නොවෙන්න ප්‍රධාන හේතු 3ක් තියෙනවා:
+
+Firestore Security Rules (වැඩිපුරම වෙන දේ):
+Database එක හදද්දී Test mode දුන්නේ නැත්නම් හෝ Test mode කාලය (දවස් 30) ඉවර වෙලා නම්, Firebase එකෙන් write request block කරනවා.
+
+විසඳුම: Firebase Console > Firestore Database > Rules වලට ගිහින් පහත rules දාලා Publish කරන්න:
+
+JavaScript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+(උත්සවය ඉවර වුණාට පස්සේ මේක lock කරන්න).
+
+firebaseConfig හරියට paste නොවීම / Error එකක් තිබීම:
+
+Browser එකේ F12 (Inspect > Console) open කරලා Bulk Upload / SMS යවනකොට රතු පාටින් (Red) එන error එක බලන්න. Missing or insufficient permissions ආවොත් උඩ කිව්ව Rules ප්‍රශ්නයයි. Invalid API key වගේ ආවොත් firebaseConfig එකේ වැරැද්දක්.
+
+SMS යැවීමෙන් පසු smsSent: true update වන කොටස skip වීම:
+
+sendBulkSmsToAll() function එකේ Text.lk API එකෙන් success response ආවට පස්සේ Firestore updateDoc / setDoc call එක run වෙනවද කියලා Console එකේ බලන්න. සමහර වෙලාවට SMS API එකේ CORS/response error එකක් නිසා catch block එකට ගිහින් Firebase update line එක skip වෙන්න පුළුවන්.
+
+ඔයාගේ gate-admin.html එකේ Browser Console (F12) එකේ පෙන්වන රතු පාට error message එක මෙතන දාන්න — මම ඒක හරියටම fix කරලා දෙන්නම්!
+
+ME AYA ME TXT EKA SINAHELMUI ENGLISH WALIMUI dEKNM Aynna ona eklat kothand awens krnna ona
+
+SMS එක සිංහල සහ English දෙකෙන්ම යවනවා නම්, ගොඩක් SMS gateways වල (Text.lk ඇතුළුව) Unicode / Sinhala අකුරු යවනකොට message length එක (character limit) ඉක්මනින් ඉවර වෙනවා. ඒ නිසා ලින්ක් එක කැඩී නොයන විදිහට කෙටි, පැහැදිලි message එකක් තියාගන්න එක හොඳයි.
+
+SMS Template (සිංහල + English)
+Plaintext
+ගුරු සම්භාවනා (දෙසැ. 26) - බ/ බිබිලේගම ම.වි.
+Dear [Name], Pass ID: [ID]
+Pass Link: [LINK]
+Contact: 0761967619 / [SECOND_NO]
+Code එකේ කොතැනින්ද වෙනස් කරන්න ඕන?
+gate-admin.html එකේ buildSmsMessage(pass, cfg) function එක ඇතුළේ තමයි SMS text එක හැදෙන්නේ. එතැනට ගිහින් පහත විදිහට වෙනස් කරන්න:
+
+JavaScript
+function buildSmsMessage(pass, cfg) {
+  const sep = cfg.passPageUrl.includes("?") ? "&" : "?";
+  const qrLink = `${cfg.passPageUrl}${sep}id=${encodeURIComponent(pass.id)}`;
+  const contactLine = `Contact: 0761967619 / ${cfg.contact2}`;
+
+  return `ගුරු සම්භාවනා (දෙසැ. 26) - බ/ බිබිලේගම ම.වි.\nDear ${pass.name}, Pass ID: ${pass.id}\nPass Link: ${qrLink}\n${contactLine}`;
+}
+වෙනස් කරනකොට බලන්න ඕන දේවල් 2ක්
+Unicode / Character Count: සිංහල අකුරු දැම්මාම සාමාන්‍ය SMS එකකට වඩා අඩු character ගණනකින් 1 SMS unit එක ඉවර වෙනවා — ඒ නිසා අනවශ්‍ය වචන අඩුවෙන් තියන්න.
+
+Link එක අගට space/punctuation එන්නේ නැතුව: ${qrLink} එකෙන් පස්සේ \n (new line) එකක් දාපු නිසා ෆෝන් එකේ link එක click කරන්න ලේසියි.
+
+මේක දැම්මට පස්සේ test SMS එකක් යවලා ෆෝන් එකට එන විදිහ බලන්න — අකුරු කැඩෙනවා වගේ පෙනුණොත් සිංහල වචන ටික English (Singlish/English) වලින් තියන්නත් පුළුවන්.
+
+ENglis eki sinahal ekai ywann abrida eka msag eke
+
+ඔව්, එකම SMS message එකේ English සහ සිංහල දෙකම යවන්න පුළුවන් — ඒකේ තාක්ෂණිකව කිසිම තහනමක් නැහැ. ඒත් දෙකම එක message එකකට දානකොට සලකන්න ඕන ප්‍රධාන කරුණු ටික මෙන්න:
+
+1. SMS Length / Units ගැන (වඩාත්ම වැදගත්)
+English අකුරු (GSM) විතරක් තියෙනකොට 1 SMS එකකට characters 160ක් පමණ එනවා.
+
+Message එකේ එක සිංහල අකුරක් හරි තිබුණොත්, මුළු SMS එකම Unicode (UCS-2) විදිහට තමයි gateway එකෙන් යන්නේ. එතකොට 1 SMS unit එකකට එන්නේ characters 70ක් විතරයි (පණිවිඩ කිහිපයකට කැඩී යනවා නම් units වැඩි වෙනවා).
+
+ඒ නිසා message එක ගොඩක් දිග නොකර, අත්‍යවශ්‍ය ටික විතරක් ලියන එක හොඳයි.
+
+2. Link එකේ ආරක්ෂාව
+Message එකේ අගට link එක දානකොට, link එක අවසානයේ තිත් (.), කොමා (,) හෝ වරහන් නොදා, තනි පේළියක (new line එකක) link එක තැබීමෙන් guests ලට ෆෝන් එකෙන් tap කරලා open කරන්න පහසුයි.
+
+3. එකම Message එකේ English + සිංහල Sample එකක්
+Plaintext
+Guru Sambhavana (26 Dec) - B/Bibilegama MV
+ගුරු සම්භාවනා (දෙසැ. 26)
+Guest: Mr. K. Perera
+Pass ID: BMV-045
+Link: https://example.com/?id=BMV-045
+Contact: 0761967619 / 07XXXXXXXX
+අවශ්‍ය නම් ඔබේ second contact number එක සහ real link එක දාලා SMS units කීයක් විතර යයිද කියලා පරීක්ෂා කරලා බලන්නත් පුළුවන්.
+
+me thma ape code file deka hrida dan ape scan krma bn scan wenne nane normal cameawen qr eka scan kroth aya oya pass ekolamn penne ekata mokd krnne
+
+ඔබ එවූ index.html (Admin & Gate Scanner) සහ pass.html (Guest Pass) ගොනු දෙකේ Firebase Config එකේ පැහැදිලි bug එකක් තියෙනවා — ඒක නිසයි Firebase සම්බන්ධ වෙලා scan/data වැඩ කරන්නේ නැත්තේ. ඊට අමතරව, Normal Camera එකෙන් QR එක Scan කළාම Pass එක open වෙන්න කරන්න ඕන දේ සහ Scanner එකේ scan නොවන හේතු පහත දැක්වේ.   
+index.html
++ 2
+
+1. Code වල තියෙන ප්‍රධාන Bug එක (firebaseConfig)
+index.html සහ pass.html දෙකේම firebaseConfig ඇතුළේ messagingSenderId එක දෙපාරක් ලියලා තියෙනවා ("780704208236" සහ "BMV OSA"). JavaScript object එකක එකම key එක දෙවරක් තියෙනකොට දෙවන අගය ("BMV OSA") පළමු අගය overwrite කරනවා.   
+index.html
++ 2
+
+වැරදි කොටස:
+
+JavaScript
+messagingSenderId: "780704208236",
+messagingSenderId: "BMV OSA",
+නිවැරදි කොටස (දෙකේම මෙලෙස තබන්න):
+
+JavaScript
+const firebaseConfig = {
+  apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
+  authDomain: "guru-sambhavana-2026.firebaseapp.com",
+  projectId: "guru-sambhavana-2026",
+  storageBucket: "guru-sambhavana-2026.firebasestorage.app",
+  messagingSenderId: "780704208236",
+  appId: "1:780704208236:web:b1978043240314e44b4f49"
+};
+(සටහන: BMV OSA තියන්න ඕනේ Sender ID field එකට මිස messagingSenderId ට නොවේ).   
+index.html
++ 2
+
+2. Normal Camera එකෙන් QR Scan කළාම Pass එක පෙන්වන්නේ කොහොමද?
+Normal phone camera එකකින් QR code එකක් scan කළාම සිදු වන්නේ එම QR එක ඇතුළේ තියෙන URL (Link) එක browser එකෙන් open වීමයි.
+
+අපේ pass.html එකේ QR එක හැදෙන්නේ window.location.href (උදා: https://.../pass.html?id=BMV-001) වලින්.
+
+Gate එකේ Scanner එකෙන් Scan කළාම pass.html එකේ status එක (Active → Scanned / Used) automatically update වෙන්න නම්, pass.html එකේ initGuestPass() function එක ඇතුළේ Firestore get() වෙනුවට onSnapshot() (real-time listener) භාවිතා කරන්න ඕනේ. එතකොට guest ගේ ෆෝන් එකේ pass එක open කරගෙන හිටියත්, gate එකේ scan කරපු සැණින් status එක live update වෙනවා.
+
+
+pass.html
+pass.html එකේ initGuestPass() ඇතුළත Firestore fetch කොටස මෙලෙස වෙනස් කරන්න:
+
+JavaScript
+if (isFirebaseReady && db) {
+  db.collection(COLLECTION_NAME).doc(passId).onSnapshot((doc) => {
+    const data = doc.exists ? doc.data() : null;
+    document.getElementById("g-name").innerText = data ? data.name : "Pass Not Found";
+    const stEl = document.getElementById("g-status");
+    if (data && data.used) {
+      stEl.className = "pill used";
+      stEl.innerText = "Scanned / Used";
+    } else {
+      stEl.className = "pill active";
+      stEl.innerText = "Active";
+    }
+  });
+}
+3. Scanner එකෙන් Scan නොවීමට හේතු සහ පියවර
+1
+HTTPS Link එකකින් Open කර ඇත්දැයි බලන්න
+Camera permission
+Phone browser එකෙන් camera access ලැබෙන්නේ https:// හෝ localhost වලින් පමණි. File එක file:// ලෙස කෙලින්ම open කර තිබේ නම් camera start නොවේ.
+Verification: Browser address bar එකේ https:// ලෙස පෙන්වන බව තහවුරු කරන්න.
+
+2
+Camera Permission Allow කරන්න
+Browser / OS settings
+Scanner tab එකට ගිය විට camera permission popup එක ආවොත් Allow දෙන්න. Block වී ඇත්නම් browser site settings වලින් Camera Allow ලෙස වෙනස් කර page එක reload කරන්න.
+Verification: #qr-reader කොටුව තුළ live camera video feed එක පෙනේ.
+
+3
+QR Code එකේ Density සහ Lighting පරීක්ෂා කරන්න
+QR size & glare
+URL එක ගොඩක් දිග නම් QR code එකේ squares ගොඩක් පුංචි වී camera focus වීමට අපහසු විය හැක. Screen brightness වැඩි කර, reflection (glare) නැතිව QR එක qrbox එක මැදට අල්ලන්න.
+Verification: QR එක qrbox එක තුළ ස්ථාවරව තැබූ විට beep() හඬ සමඟ bottom sheet එක slide වී එයි.
+
+4
+Firestore Rules Write Permission තිබේදැයි බලන්න
+Firebase Console
+Scan වුණත් database එකේ used: true save නොවේ නම්, Firebase Console > Firestore Database > Rules වල allow read, write: if true; තිබේදැයි පරීක්ෂා කරන්න.
+Verification: Scan කළ පසු Admin tab එකේ අදාළ pass එක Scanned ලෙස පෙන්වයි.
+
+messagingSenderId bug එක fix කරලා pass.html වලට live status update දාලා index.html සහ pass.html දෙකම සම්පූර්ණයෙන් හදලා දෙන්න.
+
+ඔබේ HTML files දෙක සකස් කර අවසන්.
+
+index.html (Admin & Gate Scanner)
+
+HTML icon
+index
+ HTML 
+pass.html (Guest Pass — Live Status Update)
+
+HTML icon
+pass
+ HTML 
+සිදු කළ වෙනස්කම්
+messagingSenderId bug එක fix කිරීම: index.html සහ pass.html දෙකේම firebaseConfig තුළ දෙවරක් තිබූ messagingSenderId: "BMV OSA" පේළිය ඉවත් කර නිවැරදි අංකය ("780704208236") පමණක් තැබුවා. (Text.lk Sender ID එක "BMV OSA" ලෙස settings වලින් වෙනම භාවිතා වේ.)   
+index.html
++ 2
+
+pass.html live status update: Firestore get() වෙනුවට onSnapshot() real-time listener එකක් එක් කළා. ඒ නිසා Gate එකේ Scanner එකෙන් QR එක scan කළ සැණින්, guest ගේ ෆෝන් එකේ open කරගෙන ඉන්න pass එක refresh නොකරම Active සිට Scanned / Used ලෙස ස්වයංක්‍රීයව update වේ.
+
+මෙම ගොනු දෙකම ඔබේ GitHub Pages repository එකට replace කර upload කරන්න (https:// හරහා open කළ විට කැමරා scanner එක නිවැරදිව ක්‍රියා කරයි). pass.html හි ඇති SECOND_CONTACT (07XXXXXXXX) සහ index.html හි DEFAULT_SECOND_CONTACT / ADMIN_PASSWORD (BMV2026) අවශ්‍ය පරිදි වෙනස් කරගන්න.   
+index.html
++ 1
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Processed and analyzed in code
 <!DOCTYPE html>
 <html lang="si">
 <head>
@@ -453,7 +3415,6 @@
     projectId: "guru-sambhavana-2026",
     storageBucket: "guru-sambhavana-2026.firebasestorage.app",
     messagingSenderId: "780704208236",
-    messagingSenderId: "BMV OSA",
     appId: "1:780704208236:web:b1978043240314e44b4f49"
     };
 
@@ -802,3 +3763,5 @@
   </script>
 </body>
 </html>
+index.html
+Displaying index.html.

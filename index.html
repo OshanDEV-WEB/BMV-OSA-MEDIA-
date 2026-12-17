@@ -445,7 +445,7 @@
     // CONFIGURATION (ඔබගේ Password, Firebase Config සහ Second Number මෙහි දමන්න)
     // =========================================================================
     const ADMIN_PASSWORD = "BMV2026";
-    const DEFAULT_SECOND_CONTACT = "07XXXXXXXX";
+    const DEFAULT_SECOND_CONTACT = "0761967619";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDDWZJAz5prHT4vCzj5FBpVw_NTVsZdQqs",
@@ -651,7 +651,7 @@
 
     function buildSmsMessage(pass, cfg) {
       const qrLink = pass.passUrl || buildUniquePassLink(pass.id, cfg);
-      const contactLine = `Contact: 0761967619 / ${cfg.contact2}`;
+      const contactLine = `Contact: 0764624019 / ${cfg.contact2}`;
       return `Dear ${pass.name}, Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: ${pass.id}. ${qrLink} ${contactLine}`;
     }
 

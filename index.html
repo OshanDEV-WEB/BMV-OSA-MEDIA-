@@ -584,11 +584,26 @@
       return digits;
     }
 
+    function buildUniquePassLink(passId, cfg) {
+      const base = (cfg && cfg.passPageUrl) ? cfg.passPageUrl.trim() : getDefaultPassPageUrl();
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}id=${encodeURIComponent(String(passId).trim().toUpperCase())}`;
+    }
+
+    function copyPassLink(link, btnEl) {
+      navigator.clipboard?.writeText(link).then(() => {
+        const prev = btnEl.innerText;
+        btnEl.innerText = "Copied";
+        setTimeout(() => { btnEl.innerText = prev; }, 1200);
+      }).catch(() => {});
+    }
+
     async function processBulkUpload() {
       const prefix = (document.getElementById("id-prefix").value || "BMV-").trim().toUpperCase();
       const rawText = document.getElementById("bulk-input").value.trim();
       if (!rawText) return;
 
+      const cfg = getCfg();
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let nextNum = Object.keys(passesMap).length + 1;
       let added = 0;
@@ -606,10 +621,13 @@
           nextNum++;
         } while (passesMap[newId]);
 
+        const uniqueUrl = buildUniquePassLink(newId, cfg);
+
         await persistPass({
           id: newId,
           name,
           phone,
+          passUrl: uniqueUrl,
           used: false,
           smsSent: false
         });
@@ -617,7 +635,7 @@
       }
 
       document.getElementById("bulk-input").value = "";
-      document.getElementById("bulk-status").innerText = `✓ ${added} passes generated & saved`;
+      document.getElementById("bulk-status").innerText = `✓ ${added} passes & unique QR links generated`;
       renderTable();
     }
 
@@ -632,8 +650,7 @@
     }
 
     function buildSmsMessage(pass, cfg) {
-      const sep = cfg.passPageUrl.includes("?") ? "&" : "?";
-      const qrLink = `${cfg.passPageUrl}${sep}id=${encodeURIComponent(pass.id)}`;
+      const qrLink = pass.passUrl || buildUniquePassLink(pass.id, cfg);
       const contactLine = `Contact: 0761967619 / ${cfg.contact2}`;
       return `Dear ${pass.name}, Your Official Vehicle Pass for Guru Sambhavana (26 Dec) at B/Bibilegama MV is ready. Pass ID: ${pass.id}. ${qrLink} ${contactLine}`;
     }
@@ -692,19 +709,27 @@
         return;
       }
 
-      wrap.innerHTML = list.map(p => `
+      const cfg = getCfg();
+      wrap.innerHTML = list.map(p => {
+        const link = p.passUrl || buildUniquePassLink(p.id, cfg);
+        return `
         <div class="pass">
           <div class="avatar">${esc((p.name || "?").replace(/^(Mr|Mrs|Miss|Ms|Dr|Rev)\.?\s+/i, "").trim().charAt(0).toUpperCase() || "?")}</div>
           <div class="pass-main">
             <div class="pass-name">${esc(p.name)}</div>
             <div class="pass-meta">${esc(p.id)} · ${esc(p.phone)}</div>
+            <div class="pass-meta" style="margin-top:4px;word-break:break-all;">
+              <a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:600;">${esc(link)}</a>
+              <button type="button" onclick="copyPassLink('${esc(link)}', this)" style="margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--fill);font-size:11px;font-weight:600;">Copy</button>
+            </div>
           </div>
           <div class="pills">
             <span class="pill ${p.smsSent ? "green" : "gray"}">SMS ${p.smsSent ? "sent" : "pending"}</span>
             <span class="pill ${p.used ? "orange" : "green"}">${p.used ? "Scanned" : "Ready"}</span>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // =========================================================================
@@ -725,19 +750,54 @@
       try { if (navigator.vibrate) navigator.vibrate(freq > 600 ? 40 : [60, 40, 60]); } catch (_) {}
     }
 
-    function startScanner() {
+    async function startScanner() {
       scanLock = false;
       resetScannerBox();
       if (scanner) return;
-      scanner = new Html5QrcodeScanner("qr-reader", { fps: 12, qrbox: { width: 220, height: 220 } }, false);
-      scanner.render(onScan);
+
+      const readerEl = document.getElementById("qr-reader");
+      readerEl.innerHTML = "";
+
+      try {
+        scanner = new Html5Qrcode("qr-reader");
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 12, qrbox: { width: 220, height: 220 } },
+          onScan,
+          () => {}
+        );
+      } catch (err) {
+        try {
+          const cams = await Html5Qrcode.getCameras();
+          if (cams && cams.length) {
+            const backCam = cams.find(c => /back|rear|environment/i.test(c.label)) || cams[cams.length - 1];
+            await scanner.start(
+              backCam.id,
+              { fps: 12, qrbox: { width: 220, height: 220 } },
+              onScan,
+              () => {}
+            );
+            return;
+          }
+        } catch (_) {}
+
+        try { await scanner.clear(); } catch (_) {}
+        scanner = null;
+        readerEl.innerHTML = `<div style="padding:20px;color:#fff;text-align:center;font-size:14px;">
+          Camera open කරන්න බැහැ: ${esc(err && err.message ? err.message : "Permission / Camera error")}<br><br>
+          <button onclick="startScanner()" style="padding:10px 18px;border-radius:999px;background:#0a84ff;color:#fff;font-weight:600;">Retry Camera</button>
+        </div>`;
+      }
     }
 
-    function stopScanner() {
+    async function stopScanner() {
       clearTimeout(scanTimer);
       scanLock = false;
       if (scanner) {
-        scanner.clear().catch(() => {});
+        try {
+          await scanner.stop();
+          await scanner.clear();
+        } catch (_) {}
         scanner = null;
       }
     }
